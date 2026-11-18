@@ -18,7 +18,10 @@ Formato: `Dn` | data | decisão | motivo. Mudanças nas decisões da seção 1 d
 
 ## Divergências de pinagem
 
-(vazio; preenchido na fase 1, após o cruzamento das três fontes)
+- **D-P1 (pino 31):** nesdev diz "5V ou CartridgePresent"; OSCR e famicart ligam a +5V. Plano: +5V; medir cartucho real.
+- **D-P2 (pinos 45/46):** OSCR deixa NC; famicart liga 45–46. Plano: ligar com trilha; medir cartucho real.
+- **D-P3 (circuito autogravável):** nesdev não descreve o esquema (só cita meia 74LS139). Circuito próprio em `famicom/docs/esquema-conceitual.md`.
+- **D-P4 (OSCR `NESmaker_ID`):** lê o ID com A14=1; o datasheet pede A18–A1=0. Possível falha no `DETECT`; testar na fase 8.
 
 ## Desvios de ferramenta
 

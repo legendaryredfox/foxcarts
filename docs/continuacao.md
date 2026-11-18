@@ -7,6 +7,8 @@ Atualizado: 2026-11-18.
 - **Fase 0 concluída** (sem commit ainda): `git init` feito, pesquisa em `docs/historico/`, `docs/decisoes.md`, `.gitignore`, clones em `vendor/` (ignorado pelo git).
 - **Fase 1 em andamento**: `famicom/docs/pinmap.md` (rascunho, 3 fontes) e `docs/referencia/mapper30.md` (rascunho) feitos. `docs/referencia/flash-sst39sf040.md` feito (datasheet preliminar de terceiro; reconferir no oficial). Falta: pinos do DIP-32 (PENDENTE), circuito autogravável (sem esquemático real; derivar na fase 2), aprovação do usuário. Risco anotado: `NESmaker_ID()` lê o ID com A14=1.
 
+- **Fase 2 em andamento**: `famicom/docs/esquema-conceitual.md` (rascunho). Commit d81314d cobre as fases 0–1. Área da PCB conferida (cabe, apertado); falta o usuário aprovar o bloco e medir carcaça/cartucho.
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.
