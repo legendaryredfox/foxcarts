@@ -1,0 +1,9 @@
+(version 1)
+
+# Fingers (J1): a janela de máscara é aberta de propósito sobre toda a aba de contatos
+# (sem solda entre os dedos), por isso o DRC acusa "ponte de máscara" entre pads de redes
+# diferentes. Justificado em docs/decisoes.md (D15).
+(rule "fingers_mascara_aberta"
+  (severity ignore)
+  (condition "A.Reference == 'J1' || B.Reference == 'J1'")
+  (constraint silk_clearance (min 0mm)))
