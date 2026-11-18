@@ -11,6 +11,8 @@ Atualizado: 2026-11-18.
 
 - **Fase 3 em andamento**: `_lib/foxcards.pretty` (fingers + DIPs + jumpers) e `famicom/docs/contorno.md` prontos. Falta: SRAM sem soquete, furos da carcaça (medir), aprovação do usuário.
 
+- **Fase 4 concluída em rascunho**: `famicom/hardware-v1.0/foxcard.kicad_sch` (J1, U1–U6, C1–C6, JP1, JP2), ERC 0 erros/0 avisos, `tools/check_netlist.py` OK (testado com netlist adulterada: detecta). Falta: render visual do esquema (rótulos sobrepostos?), revisão do usuário, fase 5.
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.

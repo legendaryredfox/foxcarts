@@ -15,6 +15,9 @@ Formato: `Dn` | data | decisão | motivo. Mudanças nas decisões da seção 1 d
 | D9 | 2026-11-18 | Gravador de apoio: **Arduino Uno + 2× 74HC595 + TommyPROM**, soquete DIP-32 | Usuário não tem TL866/T48 e ainda não encomendou `oscr_minimal/boards/famicom`. Ver `docs/referencia/gravador-uno.md` |
 | D10 | 2026-11-18 | Outros mappers (0, 2, 3, 7, depois 1 e 4): só se custo zero (DNP e jumpers de solda) | Desejo do usuário, sem aumentar custo |
 | D11 | 2026-11-18 | `vendor/` fora do git (`.gitignore`); clones só de leitura: `NES-Famicom-Cartridge-Dimensions` (TAPR OHL), `famicart` (MIT), `FC-AOROM-UNROM` (CERN-OHL-P-2.0) | Regra "nunca editar vendor/". O material usado será recriado em `_lib/` com atribuição |
+| D12 | 2026-11-18 | Flash `/CE` = `/ROMSEL` (não fixo em GND) | Menos corrente; sem custo. Decisão do agente, o usuário mandou seguir ('continue') |
+| D13 | 2026-11-18 | 1-screen: `Q7` baixo = metade baixa da CIRAM (CIRAM A10 = 0), conforme nesdev | Decisão do agente; conferir no teste |
+| D14 | 2026-11-18 | Lógica em 74HCT (139, 273, 32): níveis TTL do console | Raciocínio de níveis lógicos, não medido; reconferir datasheets na fase 4 |
 
 ## Divergências de pinagem
 
@@ -25,4 +28,6 @@ Formato: `Dn` | data | decisão | motivo. Mudanças nas decisões da seção 1 d
 
 ## Desvios de ferramenta
 
-(vazio; registrar aqui qualquer uso de `kicad-cli` no lugar do MCP)
+- 2026-11-18: `delete_schematic_net_label` (MCP) negado pelo classificador; rótulo `M2` mantido em J1 pino 32 junto com o flag de não conectado. Apagar só com confirmação do usuário.
+- 2026-11-18: lib de símbolos do conector criada por script (`_lib/foxcards.kicad_sym`), não pelo MCP; `kicad-cli sym upgrade` normalizou o formato.
+- 2026-11-18: `74LS139` e `74LS32` da lib do KiCad usados como símbolo, com valor `74HCT139`/`74HCT32` (mesma pinagem; não há símbolo HCT).

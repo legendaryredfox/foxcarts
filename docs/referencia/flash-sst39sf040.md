@@ -6,7 +6,7 @@ Estado: rascunho de 2026-11-18. Fonte: datasheet **preliminar** SST S71147-02-00
 
 - 512K × 8, alimentação única de **5,0 V ±10 %**, E/S compatível TTL. Setores uniformes de **4 KB**.
 - Acesso: grau -70 = 70 ns (TCE/TAA), TOE 35 ns, TCHZ/TOHZ 25 ns. Grau -45 = 45 ns.
-- Pacotes: PLCC32, TSOP32 e **PDIP32 de 600 mil** (15,24 mm entre fileiras, largo). O mesmo texto só lista a pinagem do PLCC e do TSOP; o desenho do PDIP **não** apareceu na extração: pinos do DIP-32 = **PENDENTE** (conferir no PDF oficial; padrão JEDEC).
+- Pacotes: PLCC32, TSOP32 e **PDIP32 de 600 mil** (15,24 mm entre fileiras, largo). O mesmo texto só lista a pinagem do PLCC e do TSOP; o desenho do PDIP **não** apareceu na extração: pinos do DIP-32: o símbolo `Memory_Flash:SST39SF040` do KiCad (JEDEC) usa 1=A18, 2=A16, 3=A15, 4=A12, 5–12=A7…A0, 13–15=D0–D2, 16=GND, 17–21=D3–D7, 22=CE, 23=A10, 24=OE, 25=A11, 26=A9, 27=A8, 28=A13, 29=A14, 30=A17, 31=WE (no símbolo chamado PGM), 32=VCC. **Fonte: biblioteca do KiCad, não o datasheet**: conferir no PDF oficial antes da fase 6.
 - Sequências (Tabela 4; endereço A14–A0, A15–A18 podem ser alto ou baixo, "mas nenhum outro valor"):
 
 | comando | ciclos |
