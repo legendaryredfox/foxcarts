@@ -1,0 +1,15 @@
+# Clones de referência (somente leitura, não versionar)
+vendor/
+
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.lck
+~*.lck
+
+# Temporários
+*.bak
+*.tmp
+.DS_Store
