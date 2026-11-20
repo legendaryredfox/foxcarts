@@ -1,6 +1,6 @@
 # `_lib/`: footprints compartilhados
 
-Biblioteca `foxcards.pretty` (KiCad 10).
+Biblioteca `foxcarts.pretty` (KiCad 10).
 
 | footprint | origem | licença |
 |---|---|---|

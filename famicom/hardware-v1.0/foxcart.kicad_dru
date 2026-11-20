@@ -2,7 +2,9 @@
 
 # Fingers (J1): a janela de máscara é aberta de propósito sobre toda a aba de contatos
 # (sem solda entre os dedos), por isso o DRC acusa "ponte de máscara" entre pads de redes
-# diferentes. Justificado em docs/decisoes.md (D15).
+# diferentes. Justificado em docs/decisoes.md (D15). ATENÇÃO: esta regra NÃO suprime o
+# teste solder_mask_bridge (o KiCad não tem constraint para ele); a supressão real é
+# rule_severities.solder_mask_bridge = ignore em foxcart.kicad_pro.
 (rule "fingers_mascara_aberta"
   (severity ignore)
   (condition "A.Reference == 'J1' || B.Reference == 'J1'")

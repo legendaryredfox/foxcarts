@@ -28,7 +28,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:Famicom_Edge_60"
+		(property "Footprint" "foxcarts:Famicom_Edge_60"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -2,13 +2,13 @@
 """Confere a netlist do KiCad contra famicom/docs/pinmap.md.
 
 Uso: python3 -I tools/check_netlist.py [netlist.net]
-Sem argumento, exporta com kicad-cli a partir de famicom/hardware-v1.0/foxcard.kicad_sch.
+Sem argumento, exporta com kicad-cli a partir de famicom/hardware-v1.0/foxcart.kicad_sch.
 Sai com código 1 e lista as divergências.
 """
 import os, re, subprocess, sys, tempfile
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SCH = os.path.join(ROOT, "famicom", "hardware-v1.0", "foxcard.kicad_sch")
+SCH = os.path.join(ROOT, "famicom", "hardware-v1.0", "foxcart.kicad_sch")
 PINMAP = os.path.join(ROOT, "famicom", "docs", "pinmap.md")
 
 SPECIAL = {"GND": "GND", "+5V": "+5V", "+5V (ver D-P1)": "+5V", "/IRQ": "nIRQ", "PPU /RD": "PPU_nRD",
@@ -42,7 +42,7 @@ def main():
     if len(sys.argv) > 1:
         net = sys.argv[1]
     else:
-        net = os.path.join(tempfile.mkdtemp(), "foxcard.net")
+        net = os.path.join(tempfile.mkdtemp(), "foxcart.net")
         subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "--output", net, SCH], check=True, capture_output=True)
     nets = read_nets(net)
     pin2net = {}

@@ -19,6 +19,11 @@ Formato: `Dn` | data | decisão | motivo. Mudanças nas decisões da seção 1 d
 | D13 | 2026-11-18 | 1-screen: `Q7` baixo = metade baixa da CIRAM (CIRAM A10 = 0), conforme nesdev | Decisão do agente; conferir no teste |
 | D14 | 2026-11-18 | Lógica em 74HCT (139, 273, 32): níveis TTL do console | Raciocínio de níveis lógicos, não medido; reconferir datasheets na fase 4 |
 
+| D15 | 2026-11-20 | `solder_mask_bridge` em `ignore` no `foxcart.kicad_pro` (199 avisos, todos em J1) | A máscara é aberta de propósito sobre a aba dos fingers. A regra `.kicad_dru` com `silk_clearance` não afeta esse teste. Atenção: o `save_board` do MCP reescreve o `.kicad_pro` e volta o valor para `error`; reaplicar |
+| D16 | 2026-11-20 | Fase 5: GND por zona nas duas faces; fingers GND 1 e 16 ligados à zona por trilha de 0,6 mm; `CPU_A14` (B.Cu) desviada 0,6 mm do rasgo interno; pino 16 do U1 com conexão sólida à zona; vias GND em (130,5; 116) e (138,5; 87,5) | DRC fase 5. `CHR_B0` (F.Cu) ainda passa a 0,205 mm do canto do rasgo (mínimo 0,5): sem espaço entre `CPU_D3` e o canto; desviar por cima do rasgo colide com `PPU_A11`/`CIRAM_A10`. Pendente |
+| D17 | 2026-11-20 | Revisão da fase 5: espessura da PCB no `.kicad_pcb` corrigida de 1,6 para **1,2 mm** (D3); serigrafia criada (nome, `v1.0`, 2026-11-20, `github.com/legendaryredfox/foxcarts`, licenças, base/medidas, "ETIQUETA 1-30", "TRASEIRO 31-60"); `title_block` preenchido; `CHR_B0` refeita pelo Freerouting; `+5V` alargada para 0,5 mm onde cabe (resto 0,2–0,4 mm em trechos curtos e apertados); netclass `Power` atribuída a `/+5V` e `/GND`; keepout `janela_dedos` (sem trilha/via, y 135,75–137,7) sob os fingers | A regra do projeto (CLAUDE.md seção 6) pede 0,6–1,0 mm para alimentação e 0,25–0,3 mm para sinal. **Desvios aceitos**: sinais em 0,2 mm (JLCPCB fabrica ≥ 0,127 mm; a placa é densa) e `+5V` parcialmente abaixo de 0,6 mm (corrente de uns poucos CIs). O repositório `legendaryredfox/foxcarts` **ainda não existe** no GitHub (conferido em 2026-11-20): a URL na serigrafia é o endereço planejado |
+| D18 | 2026-11-20 | **RESOLVIDO:** trilhas `CPU_A14`, `PPU_A12`, `PPU_A10` (B.Cu) passavam sob os fingers, em cobre exposto dentro da abertura de máscara. Refeitas fora da janela (keepout `janela_dedos`); `CPU_D2` passou a sair do pad 41 pela borda superior | Achado da revisão. `PPU_A12` pelo Freerouting; `CPU_A14` e `PPU_A10` por roteador A* próprio (o Freerouting não achou caminho e ignora o keepout), com clearance 0,3 mm, borda 0,6 mm e vias a 0,5 mm do cobre alheio. Conferido: nenhum cobre fora dos pads com y > 131 mm. DRC final: 0 violações, 0 ligações abertas |
+
 ## Divergências de pinagem
 
 - **D-P1 (pino 31):** nesdev diz "5V ou CartridgePresent"; OSCR e famicart ligam a +5V. Plano: +5V; medir cartucho real.
@@ -29,5 +34,5 @@ Formato: `Dn` | data | decisão | motivo. Mudanças nas decisões da seção 1 d
 ## Desvios de ferramenta
 
 - 2026-11-18: `delete_schematic_net_label` (MCP) negado pelo classificador; rótulo `M2` mantido em J1 pino 32 junto com o flag de não conectado. Apagar só com confirmação do usuário.
-- 2026-11-18: lib de símbolos do conector criada por script (`_lib/foxcards.kicad_sym`), não pelo MCP; `kicad-cli sym upgrade` normalizou o formato.
+- 2026-11-18: lib de símbolos do conector criada por script (`_lib/foxcarts.kicad_sym`), não pelo MCP; `kicad-cli sym upgrade` normalizou o formato.
 - 2026-11-18: `74LS139` e `74LS32` da lib do KiCad usados como símbolo, com valor `74HCT139`/`74HCT32` (mesma pinagem; não há símbolo HCT).

@@ -1,4 +1,4 @@
-# Especificação — foxcards v1.0 (Famicom, mapper 30)
+# Especificação — foxcarts v1.0 (Famicom, mapper 30)
 
 Derivada do `CLAUDE.md` (que prevalece em caso de conflito). Estado: rascunho de 2026-11-18, nada validado em hardware.
 

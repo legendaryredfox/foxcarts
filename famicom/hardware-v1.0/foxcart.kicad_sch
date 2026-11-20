@@ -5,7 +5,7 @@
 	(uuid 0e76af48-e86d-4516-a715-8fb5b50dba5d)
 	(paper "A2")
 	(lib_symbols
-		(symbol "foxcards:Famicom_Edge_60"
+		(symbol "foxcarts:Famicom_Edge_60"
 			(exclude_from_sim no)
 			(in_bom no)
 			(on_board yes)
@@ -31,7 +31,7 @@
 					)
 				)
 			)
-			(property "Footprint" "foxcards:Famicom_Edge_60"
+			(property "Footprint" "foxcarts:Famicom_Edge_60"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4904,7 +4904,7 @@
 		)
 	)
 	(symbol
-		(lib_id "foxcards:Famicom_Edge_60")
+		(lib_id "foxcarts:Famicom_Edge_60")
 		(at 50.8 127 0)
 		(unit 1)
 		(body_style 1)
@@ -4934,7 +4934,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:Famicom_Edge_60"
+		(property "Footprint" "foxcarts:Famicom_Edge_60"
 			(at 50.8 127 0)
 			(hide yes)
 			(show_name no)
@@ -5148,7 +5148,7 @@
 			(uuid "286d543c-4616-4b93-a145-68fac624e376")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "J1")
 					(unit 1)
@@ -5187,7 +5187,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-32_W15.24mm_Socket"
+		(property "Footprint" "foxcarts:DIP-32_W15.24mm_Socket"
 			(at 152.4 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -5317,7 +5317,7 @@
 			(uuid "0b7d9df2-4abc-48dd-9f3a-e1a423e8c35f")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U1")
 					(unit 1)
@@ -5358,7 +5358,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-28_W15.24mm_Socket"
+		(property "Footprint" "foxcarts:DIP-28_W15.24mm_Socket"
 			(at 152.4 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -5476,7 +5476,7 @@
 			(uuid "e75a3690-8da9-434d-aa8a-eeaf96b980ae")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U2")
 					(unit 1)
@@ -5515,7 +5515,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-20_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-20_W7.62mm_Socket"
 			(at 228.6 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -5609,7 +5609,7 @@
 			(uuid "25df5766-adee-442b-b143-b222a55a0b3c")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U3")
 					(unit 1)
@@ -5648,7 +5648,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-16_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-16_W7.62mm_Socket"
 			(at 228.6 127 0)
 			(hide yes)
 			(show_name no)
@@ -5703,7 +5703,7 @@
 			(uuid "963e3607-9dea-413a-ae53-74b6641bcaf8")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U4")
 					(unit 1)
@@ -5742,7 +5742,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-16_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-16_W7.62mm_Socket"
 			(at 228.6 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -5797,7 +5797,7 @@
 			(uuid "038d45ce-3015-4f49-ab95-f4e1d3044516")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U4")
 					(unit 2)
@@ -5836,7 +5836,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-16_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-16_W7.62mm_Socket"
 			(at 228.6 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -5876,7 +5876,7 @@
 			(uuid "b3e19563-ac94-45f8-8f80-574c6a20782d")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U4")
 					(unit 3)
@@ -5915,7 +5915,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 304.8 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -5958,7 +5958,7 @@
 			(uuid "5f14a16f-e1be-43a0-a3b3-bcea36afb3b6")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U5")
 					(unit 1)
@@ -5997,7 +5997,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 304.8 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -6040,7 +6040,7 @@
 			(uuid "68d0e26c-16e9-476b-ac0c-b4b5846b7971")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U5")
 					(unit 2)
@@ -6079,7 +6079,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 304.8 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -6122,7 +6122,7 @@
 			(uuid "765dd1b3-2f80-44f7-a584-d930b0ad6643")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U5")
 					(unit 3)
@@ -6161,7 +6161,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 304.8 127 0)
 			(hide yes)
 			(show_name no)
@@ -6204,7 +6204,7 @@
 			(uuid "ce5104d8-ec2a-49ff-af9a-83ff7354fdfb")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U5")
 					(unit 4)
@@ -6243,7 +6243,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 304.8 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -6283,7 +6283,7 @@
 			(uuid "4a525d93-dc41-46a4-ba68-532192af2d24")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U5")
 					(unit 5)
@@ -6322,7 +6322,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 355.6 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -6365,7 +6365,7 @@
 			(uuid "3a3bd237-c25e-4c85-ad73-efcaab9790cd")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U6")
 					(unit 1)
@@ -6404,7 +6404,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 355.6 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -6447,7 +6447,7 @@
 			(uuid "e515d5a8-346c-43a5-8041-6b7bae441a59")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U6")
 					(unit 2)
@@ -6486,7 +6486,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 355.6 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -6529,7 +6529,7 @@
 			(uuid "7d5a8a10-eba7-42a4-9ea5-80179db05a73")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U6")
 					(unit 3)
@@ -6568,7 +6568,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 355.6 127 0)
 			(hide yes)
 			(show_name no)
@@ -6611,7 +6611,7 @@
 			(uuid "aaa6d83b-466a-4a2f-806b-28add3bf74b7")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U6")
 					(unit 4)
@@ -6650,7 +6650,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:DIP-14_W7.62mm_Socket"
+		(property "Footprint" "foxcarts:DIP-14_W7.62mm_Socket"
 			(at 355.6 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -6690,7 +6690,7 @@
 			(uuid "9c4b9e06-2547-4d16-b207-4ed34b44c7f6")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "U6")
 					(unit 5)
@@ -6731,7 +6731,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "foxcards:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+		(property "Footprint" "foxcarts:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 153.365 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6771,7 +6771,7 @@
 			(uuid "244de84d-d987-4f42-abe6-18c546ca6c57")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "C1")
 					(unit 1)
@@ -6812,7 +6812,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "foxcards:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+		(property "Footprint" "foxcarts:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 178.765 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6852,7 +6852,7 @@
 			(uuid "1c9cd8d7-a7f9-4378-acdb-ffd24e5aec14")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "C2")
 					(unit 1)
@@ -6893,7 +6893,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "foxcards:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+		(property "Footprint" "foxcarts:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 204.165 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -6933,7 +6933,7 @@
 			(uuid "9ce881a2-4769-49e7-9c7c-6568db432fd8")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "C3")
 					(unit 1)
@@ -6974,7 +6974,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "foxcards:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+		(property "Footprint" "foxcarts:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 254.965 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -7014,7 +7014,7 @@
 			(uuid "8d328836-e745-4746-b2cd-70488dfb351b")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "C4")
 					(unit 1)
@@ -7055,7 +7055,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "foxcards:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+		(property "Footprint" "foxcarts:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 280.365 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -7095,7 +7095,7 @@
 			(uuid "cf5f5d5f-0cb5-4e8e-a9fb-95804339abd2")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "C5")
 					(unit 1)
@@ -7136,7 +7136,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "foxcards:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+		(property "Footprint" "foxcarts:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 331.165 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -7176,7 +7176,7 @@
 			(uuid "869129dd-fb25-4f07-9153-b0e855af40b1")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "C6")
 					(unit 1)
@@ -7215,7 +7215,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
+		(property "Footprint" "foxcarts:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 101.6 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -7258,7 +7258,7 @@
 			(uuid "aaf5efa1-51e4-4ff3-bbbc-a0844300bf90")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "JP1")
 					(unit 1)
@@ -7297,7 +7297,7 @@
 				)
 			)
 		)
-		(property "Footprint" "foxcards:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
+		(property "Footprint" "foxcarts:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm"
 			(at 101.6 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -7337,7 +7337,7 @@
 			(uuid "834b584b-c6af-42ea-aefd-26d6ab585302")
 		)
 		(instances
-			(project "foxcard"
+			(project "foxcart"
 				(path "/0e76af48-e86d-4516-a715-8fb5b50dba5d"
 					(reference "JP2")
 					(unit 1)

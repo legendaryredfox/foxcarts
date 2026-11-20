@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera _lib/foxcards.pretty/Famicom_Edge_60.kicad_mod.
+"""Gera _lib/foxcarts.pretty/Famicom_Edge_60.kicad_mod.
 
 Medidas (largura/comprimento/posição dos 60 contatos, janela de máscara) recriadas a partir de
 Gumball2415/NES-Famicom-Cartridge-Dimensions, placa HVC-CNROM-256K-01 (TAPR OHL v1.0,
@@ -8,7 +8,7 @@ Origem do footprint: centro da aba dos contatos, y=0 no início da aba; borda de
 """
 import os, sys
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib", "foxcards.pretty", "Famicom_Edge_60.kicad_mod")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_lib", "foxcarts.pretty", "Famicom_Edge_60.kicad_mod")
 
 # (x, y_centro, largura, comprimento, camada) por pino, conforme o footprint medido
 def pads():

@@ -9,9 +9,13 @@ Atualizado: 2026-11-18.
 
 - **Fase 2 em andamento**: `famicom/docs/esquema-conceitual.md` (rascunho). Commit d81314d cobre as fases 0–1. Área da PCB conferida (cabe, apertado); falta o usuário aprovar o bloco e medir carcaça/cartucho.
 
-- **Fase 3 em andamento**: `_lib/foxcards.pretty` (fingers + DIPs + jumpers) e `famicom/docs/contorno.md` prontos. Falta: SRAM sem soquete, furos da carcaça (medir), aprovação do usuário.
+- **Fase 3 em andamento**: `_lib/foxcarts.pretty` (fingers + DIPs + jumpers) e `famicom/docs/contorno.md` prontos. Falta: SRAM sem soquete, furos da carcaça (medir), aprovação do usuário.
 
-- **Fase 4 concluída em rascunho**: `famicom/hardware-v1.0/foxcard.kicad_sch` (J1, U1–U6, C1–C6, JP1, JP2), ERC 0 erros/0 avisos, `tools/check_netlist.py` OK (testado com netlist adulterada: detecta). Falta: render visual do esquema (rótulos sobrepostos?), revisão do usuário, fase 5.
+- **Fase 4 concluída em rascunho**: `famicom/hardware-v1.0/foxcart.kicad_sch` (J1, U1–U6, C1–C6, JP1, JP2), ERC 0 erros/0 avisos, `tools/check_netlist.py` OK (testado com netlist adulterada: detecta). Falta: render visual do esquema (rótulos sobrepostos?), revisão do usuário, fase 5.
+
+- **Fase 5 em andamento (2026-11-20)**: zonas GND preenchidas, ligações abertas 20 → 1. DRC restante (D15/D16 em `decisoes.md`): 1 ligação entre dois fragmentos da zona GND em F.Cu (ilha não identificada), 1 violação de borda (`CHR_B0` perto do rasgo interno), 3 `starved_thermal` (U3 pino 10, U5 pino 7), 8 avisos de silk (refs dos U sobre a serigrafia vizinha). Rodar o DRC com `kicad-cli pcb drc --refill-zones --save-board` (o MCP/SWIG não preenche zona com segurança) e reaplicar `solder_mask_bridge: ignore` no `.kicad_pro` depois de qualquer `save_board` do MCP.
+
+- **Fase 5, atualização 2026-11-20 (fim da sessão)**: roteamento concluído. DRC = 0 violações e 0 ligações abertas, ERC 0, `check_netlist.py` OK. D18 resolvido (nada sob os fingers). Renders 3D em `docs/img/`. Falta: revisão visual do usuário (⏸ fase 5), medir cartucho real (espessura, pinos 31/45/46), depois fase 6. Repositório publicado em `github.com/legendaryredfox/foxcarts`. Lembrete: o `save_board` do MCP reescreve o `.kicad_pro` (volta `solder_mask_bridge` para `error`); reaplicar `ignore`.
 
 ## Como retomar
 

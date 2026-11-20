@@ -1,4 +1,4 @@
-# CLAUDE.md — foxcards: cartuchos regraváveis para consoles (NES / Famicom)
+# CLAUDE.md — foxcarts: cartuchos regraváveis para consoles (NES / Famicom)
 
 Este arquivo orienta o Claude Code neste repositório. Leia inteiro antes de qualquer ação.
 
@@ -32,7 +32,7 @@ O arquivo `open-nes-famicom-flashcart.md` na raiz é uma pesquisa de projetos ex
 | Gravação | **Pelo gravador `oscr_minimal`** (seção 2), pelo próprio slot do cartucho, com o cartucho fora do console. O cartucho não tem USB nem MCU. Gravador de apoio (decidido 2026-11-18): **Arduino Uno + 2× 74HC595 (A0–A15) + pinos D10–D12 (A16–A18), com soquete ZIF/torneado DIP-32**, firmware **TommyPROM** (suporta SST39SF040). O usuário **não tem TL866/T48**; só tem o que está no `oscr_minimal` (Arduino Uno, fonte de 13 V, PICkit 2 clone, o Mega). Detalhes em `docs/referencia/gravador-uno.md` |
 | Console | **Famicom primeiro** (60 pinos). NES (72 pinos) em fase posterior |
 | Mapper alvo da fase 1 | **30 (UNROM 512 / NES Maker)**: é o único com gravação em flash já implementada no OSCR (seção 2). |
-| Outros mappers (0, 2, 3, 7, depois 1 e 4) | Desejo do usuário (2026-11-18): **todos, desde que não aumente o custo**. Regra: a placa não ganha chip extra por isso. Só entram o que custa zero na BOM: footprints não montados (DNP) e jumpers de solda. Mappers sem gravação no OSCR dependem de código novo no `oscr_minimal` (nota em `oscr_minimal/docs/planos/cartuchos-foxcards.md`) |
+| Outros mappers (0, 2, 3, 7, depois 1 e 4) | Desejo do usuário (2026-11-18): **todos, desde que não aumente o custo**. Regra: a placa não ganha chip extra por isso. Só entram o que custa zero na BOM: footprints não montados (DNP) e jumpers de solda. Mappers sem gravação no OSCR dependem de código novo no `oscr_minimal` (nota em `oscr_minimal/docs/planos/cartuchos-foxcarts.md`) |
 | Soquete da flash | **Sim**: DIP-32 (decidido 2026-11-18) |
 | Espelhamento | Decisão do agente (2026-11-18): **pelo registrador do mapper 30** (bit 7, one-screen) mais jumper de solda para H/V fixo; sem chip extra. Confirmar na fase 1 contra o nesdev UNROM512 |
 | Licença | **Livre para uso não comercial** (confirmado pelo usuário, 2026-11-18). **Hardware e documentação: CC BY-NC-SA 4.0. Software próprio: PolyForm Noncommercial 1.0.0.** Código de terceiros mantém a licença original (TommyPROM, OSCR: conferir e respeitar; GPL não pode ser relicenciado como "não comercial"). Material do repositório de medidas é TAPR OHL |
@@ -76,7 +76,7 @@ O código do OSCR (`NES.cpp`, `NESmaker_*`) define o que a PCB tem que fazer. Le
 ├── open-nes-famicom-flashcart.md  # pesquisa inicial (referência; pode ir para docs/historico/)
 ├── famicom/                     # variante Famicom (60 pinos) — FASE 1
 │   ├── README.md
-│   ├── hardware-v1.0/           # foxcard.kicad_pro / .kicad_sch / .kicad_pcb, renders, README da versão
+│   ├── hardware-v1.0/           # foxcart.kicad_pro / .kicad_sch / .kicad_pcb, renders, README da versão
 │   ├── fab/                     # gerbers-<versão>/, bom-<versão>.csv, zip para a JLCPCB, PEDIDO.md
 │   └── docs/                    # pinmap.md (FONTE DA VERDADE), bom.md, montagem.md, teste.md
 ├── nes/                         # variante NES (72 pinos) — fase posterior; mesma estrutura

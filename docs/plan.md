@@ -1,10 +1,10 @@
-# Plano — foxcards v1.0 (Famicom, mapper 30)
+# Plano — foxcarts v1.0 (Famicom, mapper 30)
 
 Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que já foi feito.
 
 ## Já feito (2026-11-18)
 
-- [x] `CLAUDE.md`, decisões iniciais, nota no `oscr_minimal` (`docs/planos/cartuchos-foxcards.md`).
+- [x] `CLAUDE.md`, decisões iniciais, nota no `oscr_minimal` (`docs/planos/cartuchos-foxcarts.md`).
 - [x] Pesquisa de medidas do cartucho Famicom (largura 90 mm, contatos 78,4 mm, 30 fingers/face a 2,54 mm, PCB 1,2 mm).
 - [x] `docs/spec.md`.
 
@@ -40,7 +40,7 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 
 ## Fase 4 — Esquemático (KiCad) (2–3 dias)
 
-- [ ] `famicom/hardware-v1.0/foxcard.kicad_sch` pelo MCP (verificar `list_tool_categories`).
+- [ ] `famicom/hardware-v1.0/foxcart.kicad_sch` pelo MCP (verificar `list_tool_categories`).
 - [ ] ERC sem erros; `tools/check_netlist.py` contra `pinmap.md`.
 
 ## Fase 5 — Posicionamento e roteamento ⏸ (2–3 dias)

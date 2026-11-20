@@ -1,0 +1,13 @@
+foxcarts: licenças
+
+- Hardware (esquemáticos, PCB, footprints, símbolos) e documentação:
+  Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional
+  (CC BY-NC-SA 4.0). Texto em LICENSES/CC-BY-NC-SA-4.0.txt.
+
+- Software próprio (tools/*.py e scripts): PolyForm Noncommercial 1.0.0.
+  Texto em LICENSES/PolyForm-Noncommercial-1.0.0.md.
+
+Material de terceiros mantém a licença original. Medidas do cartucho Famicom
+vêm do repositório Gumball2415/NES-Famicom-Cartridge-Dimensions (TAPR OHL v1.0);
+o aviso de copyright e a licença dele precisam acompanhar qualquer redistribuição
+desse material. Veja README.md, seção "Atribuições".
