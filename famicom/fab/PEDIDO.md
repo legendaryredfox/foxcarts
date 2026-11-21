@@ -20,7 +20,7 @@ Arquivos: `gerbers-v1.0/` (gerbers + `foxcart.drl`) e `foxcart-v1.0-gerbers.zip`
 
 ## Avisos ao usuário
 
-1. **Chanfro + HASL.** O chanfro de borda da JLCPCB costuma ser oferecido junto com o acabamento em ouro (ENIG); **não confirmado**. Com HASL sem chumbo (decisão atual, CLAUDE.md seção 1) ele pode não estar disponível. Opções: (a) pedir HASL sem chanfro e chanfrar a borda com lixa fina em casa (a placa de 1,2 mm entra no slot sem o chanfro, mas o encaixe é mais duro); (b) trocar para ENIG e pagar o acréscimo. **Decisão do usuário.** Confirmar na tela de pedido atual; as opções mudam.
+1. **Chanfro + HASL.** A build guide do `emeargt/nes-cnrom` (placa de cartucho NES encomendada na JLCPCB) usa **ENIG + "gold fingers com chanfro de 45°" + 1,2 mm**, o que indica que o chanfro é oferecido junto com o ouro; com HASL **não confirmado**. Com HASL sem chumbo (decisão atual, CLAUDE.md seção 1) ele pode não estar disponível. Opções: (a) pedir HASL sem chanfro e chanfrar a borda com lixa fina em casa (a placa de 1,2 mm entra no slot sem o chanfro, mas o encaixe é mais duro); (b) trocar para ENIG e pagar o acréscimo. **Decisão do usuário.** Confirmar na tela de pedido atual; as opções mudam.
 2. **Desgaste.** HASL sem chumbo desgasta rápido em contatos inseridos muitas vezes. Para uso frequente, ENIG é melhor.
 3. **Espessura.** 1,2 mm vem das placas medidas (nesdev, `Gumball2415/NES-Famicom-Cartridge-Dimensions`); não há medida em cartucho real do usuário. Conferir antes de pedir.
 4. **Recortes do contorno** (entalhes laterais e rasgo interno): mantidos, ver D19. O usuário corrigiu uma remoção anterior; a carcaça usa esses pontos.

@@ -23,5 +23,5 @@ Rascunho (fase 7). Quem executa os testes com hardware real é o usuário; **reg
 
 ## Parte 4: console
 
-1. Cartucho no Famicom (ou NES por adaptador 60→72). A ROM de teste deve executar.
+1. Cartucho no Famicom ou no slot de 60 pinos do Turbo Game CCE do usuário (o console tem os dois slots, D-N4; NES por adaptador 60→72 também serve). A ROM de teste deve executar.
 2. Falhas típicas a investigar, na ordem: contato dos fingers (limpar), 5 V presente nos CIs, banco certo (último banco fixo em `$C000`), CHR-RAM sendo escrita pelo jogo.
