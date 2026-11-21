@@ -6,6 +6,10 @@ Cartuchos regraváveis abertos para consoles retrô, pensados para ser **montado
 
 ![PCB foxcarts Famicom v1.0, lado traseiro (render 3D)](docs/img/foxcarts-famicom-v1.0-bottom.png)
 
+## Roteiro
+
+Famicom → NES → Mega Drive → SNES (neste, a tentativa é de cartuchos Super FX com um processador alternativo). Detalhes em `docs/roadmap.md`.
+
 ## Estado (2026-11-20)
 
 - **Layout da PCB Famicom v1.0 concluído em rascunho**: ERC sem erros, DRC sem violações nem ligações abertas, verificação de netlist contra `famicom/docs/pinmap.md` OK.

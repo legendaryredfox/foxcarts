@@ -30,7 +30,7 @@ O arquivo `open-nes-famicom-flashcart.md` na raiz é uma pesquisa de projetos ex
 |---|---|
 | Arquitetura | Flash paralela NOR + lógica 74HC/GAL em DIP. Sem FPGA, sem CPLD, sem MCU no cartucho |
 | Gravação | **Pelo gravador `oscr_minimal`** (seção 2), pelo próprio slot do cartucho, com o cartucho fora do console. O cartucho não tem USB nem MCU. **Decisão do usuário (2026-11-21): o gravador é o `oscr_minimal`; o gravador de apoio com Arduino Uno + TommyPROM (`tools/gravador_uno/`) continua no escopo, mas com PRIORIDADE BAIXA (2026-11-21: "pode fazer, mas despriorizar"; não bloqueia nada)**. O usuário **não tem TL866/T48**. Roteiro de bancada do lado do gravador: `oscr_minimal/docs/referencia/teste-de-bancada.md`, seção "Gravação em flash de NES (cartucho foxcarts, mapper 30)" |
-| Console | **Famicom primeiro** (60 pinos). NES (72 pinos) em fase posterior |
+| Console | **Famicom primeiro** (60 pinos), depois NES (72 pinos), depois **Mega Drive** e **SNES** (decisão do usuário, 2026-11-21; `docs/roadmap.md`). No SNES o usuário quer tentar Super FX com um processador alternativo: isso **exige exceção explícita** à regra "sem MCU/FPGA/CPLD no cartucho", a decidir quando começar |
 | Mapper alvo da fase 1 | **30 (UNROM 512 / NES Maker)**: é o único com gravação em flash já implementada no OSCR (seção 2). |
 | Outros mappers (0, 2, 3, 7, depois 1 e 4) | Desejo do usuário (2026-11-18): **todos, desde que não aumente o custo**. Regra: a placa não ganha chip extra por isso. Só entram o que custa zero na BOM: footprints não montados (DNP) e jumpers de solda. Mappers sem gravação no OSCR dependem de código novo no `oscr_minimal` (nota em `oscr_minimal/docs/planos/cartuchos-foxcarts.md`) |
 | Soquete da flash | **Sim**: DIP-32 (decidido 2026-11-18) |

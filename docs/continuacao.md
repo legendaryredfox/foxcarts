@@ -25,6 +25,8 @@ Atualizado: 2026-11-18.
 
 - **NES, esquemático e footprint (2026-11-21)**: `nes/hardware-v1.0/foxcart.kicad_sch` (gerado por `tools/gen_nes.py`), footprint `NES_Edge_72`, símbolos do CIC e do ATtiny; ERC 0; `check_netlist.py --board nes` OK. Contorno proposto em `nes/docs/contorno.md` (D25: 100 × 64,1 mm, dentro do pedido barato). Falta: aprovação do `nes/docs/pinmap.md` e `cic.md`, PCB (layout), BOM/montagem/teste. Ver `nes/README.md`.
 
+- **Roteiro (2026-11-21)**: Famicom → NES → Mega Drive → SNES (Super FX com processador alternativo). Ver `docs/roadmap.md` e D26.
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.

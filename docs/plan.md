@@ -65,6 +65,10 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 - [ ] `DETECT` → ID `0xBFB7`, `WRITE_ROM` com ROM de teste, `DUMP_ROM`, CRC32.
 - [ ] Rodar no Famicom (ou no NES por adaptador). Logs em `docs/historico/`.
 
+## Depois do NES: Mega Drive e SNES (roteiro em `docs/roadmap.md`, D26)
+
+- [ ] Mega Drive (próximo alvo), depois SNES (tentativa de Super FX com processador alternativo; exige exceção à regra de MCU/FPGA).
+
 ## Fase 9 — NES (v2) e mappers extras
 
 - [x] (2026-11-21) `nes/docs/pinmap.md` (rascunho, 3 fontes, aguarda aprovação ⏸) e clones em `vendor/`. D-N1 decidido; footprint `NES_Edge_72` e esquemático feitos (2026-11-21, ERC 0). Falta: contorno, layout, BOM/montagem/teste.
