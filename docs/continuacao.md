@@ -36,6 +36,8 @@ Atualizado: 2026-11-18.
 
 ## Pendências do usuário
 
+- **SST39SF040 DIP-32 em fim de vida (D32):** decidir entre comprar estoque agora, usar PLCC-32 ou trocar de chip; conferir preço e estoque em AliExpress, Mercado Livre e LCSC (`docs/referencia/disponibilidade.md`).
+
 - Mega Drive (D30, D31): aprovar `megadrive/docs/pinmap.md` (⏸); opcional: medir um cartucho Mega Drive (dedos, altura da carcaça).
 
 - Medir com paquímetro a espessura da PCB de um cartucho Famicom real (confirmar 1,2 mm).
