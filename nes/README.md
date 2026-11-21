@@ -6,6 +6,7 @@ Estado (2026-11-21): **layout roteado em rascunho** (DRC 0 violações, 0 ligaç
 - `docs/cic.md`: ligações do CIC (original DIP-16 em soquete **ou** clone ATtiny13A em soquete, um por vez; D-N1).
 - `docs/contorno.md`: contorno proposto (D25), a confirmar num cartucho real.
 - `docs/esquema.md`: como o esquemático NES deriva do Famicom e o que é novo.
+- `COMPONENTS.md`: lista de compras (ICs, soquetes, passivos).
 - `docs/bom.md`, `docs/montagem.md`, `docs/teste.md`: rascunhos; `fab/`: gerbers, BOM e `PEDIDO.md` (não enviado).
 - `hardware-v1.0/foxcart.kicad_pcb`: layout (reconstruir com `sh tools/build_board.sh nes`; roteamento novo: ver D27).
 - `hardware-v1.0/foxcart.kicad_sch`: esquemático (ERC 0 violações; `python3 -I tools/check_netlist.py --board nes` OK).
