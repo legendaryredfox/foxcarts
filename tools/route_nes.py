@@ -11,14 +11,15 @@ Os arquivos temporarios ficam em $ROUTE_TMP (padrao: nes/hardware-v1.0/.route_tm
 import os, shutil, sys
 import pcbnew
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PCB = os.path.join(ROOT, "nes", "hardware-v1.0", "foxcart.kicad_pcb")
-TMP = os.environ.get("ROUTE_TMP", os.path.join(ROOT, "nes", "hardware-v1.0", ".route_tmp"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boards import CFG, PCB, ROOT, BOARD  # noqa: E402
+TMP = os.environ.get("ROUTE_TMP", os.path.join(ROOT, BOARD, "hardware-v1.0", ".route_tmp"))
 TPCB = os.path.join(TMP, "route_tmp.kicad_pcb")
 DSN = os.path.join(TMP, "route_tmp.dsn")
 SES = os.path.join(TMP, "route_tmp.ses")
 mm = pcbnew.FromMM
-TP_Y = 127.6  # y dos pontos de saida dos fingers (acima do topo dos pads, y=128,5; a aba comeca em y=127)
+DY = CFG["dy"]
+TP_Y = 127.6 + DY  # y dos pontos de saida dos fingers (acima do topo dos pads, y=128,5; a aba comeca em y=127)
 
 def finger_points(b):
     j1 = {f.GetReference(): f for f in b.GetFootprints()}["J1"]
@@ -55,7 +56,8 @@ def prep():
         z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
         z.SetLayer(layer)
         o = z.Outline(); o.NewOutline()
-        for xx, yy in ((70, 128.1), (184, 128.1), (184, 143), (70, 143)): o.Append(mm(xx), mm(yy))
+        sx0, sx1 = CFG["strip_x"]; sy = CFG["strip_ymax"]
+        for xx, yy in ((sx0, 128.1 + DY), (sx1, 128.1 + DY), (sx1, sy), (sx0, sy)): o.Append(mm(xx), mm(yy))
         b.Add(z)
     for num, net, xpad, front, x in pts:
         fp = pcbnew.FOOTPRINT(b)
@@ -113,7 +115,7 @@ def merge():
         w = 0.6 if name == "/+5V" else 0.2
         front = layer == pcbnew.F_Cu
         px = pos.x + mm(0.625 if front else -0.625)
-        for (x1, y1, x2, y2) in ((pos.x, mm(129.5), pos.x, mm(128.7)), (pos.x, mm(128.7), px, mm(TP_Y))):
+        for (x1, y1, x2, y2) in ((pos.x, mm(129.5 + DY), pos.x, mm(128.7 + DY)), (pos.x, mm(128.7 + DY), px, mm(TP_Y))):
             s_ = pcbnew.PCB_TRACK(b)
             s_.SetStart(pcbnew.VECTOR2I(x1, y1)); s_.SetEnd(pcbnew.VECTOR2I(x2, y2))
             s_.SetWidth(mm(w)); s_.SetLayer(layer); s_.SetNet(net); b.Add(s_)

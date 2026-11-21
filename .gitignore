@@ -16,3 +16,7 @@ _autosave-*
 
 # roteamento temporario do NES
 nes/hardware-v1.0/.route_tmp/
+
+# roteamento temporario do Famicom
+famicom/hardware-v1.0/.route_tmp/
+__pycache__/

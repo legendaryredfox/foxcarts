@@ -4,9 +4,12 @@ isolados a zona com conexao solida. Rodar com /usr/bin/python3. Idempotente."""
 import os
 import pcbnew
 
-PCB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "nes", "hardware-v1.0", "foxcart.kicad_pcb")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from boards import CFG, PCB, BOARD  # noqa: E402
 mm = pcbnew.FromMM
-SOLID = [("U3", "10"), ("U8", "4"), ("C4", "2"), ("U1", "16"), ("U7", "8"), ("C1", "2"), ("U4", "13")]  # pads de GND sem ligacao termica suficiente
+DY = CFG["dy"]
+SOLID = CFG["solid"]  # pads de GND sem ligacao termica suficiente
 
 def stitch(b):
     """Uma via de GND (0,6/0,3) em cada pedaco de zona isolado, em ponto coberto pelas duas faces."""
@@ -116,20 +119,17 @@ def silk(b):
         o.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
         if layer == pcbnew.B_SilkS: o.SetMirrored(True)
         b.Add(o)
-    txt("foxcarts NES v1.0  2026-11-21", 128, 64.9, size=0.8)
-    txt("github.com/legendaryredfox/foxcarts", 128, 66.5, size=0.8)
-    txt("Hardware CC BY-NC-SA 4.0 | Software PolyForm Noncommercial 1.0.0", 132, 73.0, size=0.8)
-    txt("Base: OSCR | medidas: NES-EWROM-01 (TAPR OHL)", 132, 74.5, size=0.8)
-    txt("CIC: so U7 OU U8", 157, 69.0, size=0.8)
-    txt("ETIQUETA 1-36", 79.8, 124.0, 90, size=0.8)
-    txt("TRASEIRO 37-72", 79.8, 112.0, 90, layer=pcbnew.B_SilkS, size=0.8)
+    for t_, x_, y_, a_, f_, sz_ in CFG["silk"]:
+        txt(t_, x_, y_, a_, pcbnew.F_SilkS if f_ == "F" else pcbnew.B_SilkS, sz_)
     # referencias: CIs no centro do corpo do soquete, capacitores abaixo, jumpers ao lado
     for f in b.GetFootprints():
         r = f.Reference()
         r.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8))); r.SetTextThickness(mm(0.12))
         f.Value().SetVisible(False)
         ref = f.GetReference(); pos = f.GetPosition(); x0, y0 = pos.x / 1e6, pos.y / 1e6
-        if ref.startswith("U"):
+        if ref == "U1" and str(f.GetFPID().GetLibItemName()).startswith("PLCC"):
+            r.SetPosition(pcbnew.VECTOR2I(mm(x0 - 1.27), mm(y0 + 5.0))); r.SetTextAngleDegrees(0)
+        elif ref.startswith("U"):
             n = len([p_ for p_ in f.Pads()])
             r.SetPosition(pcbnew.VECTOR2I(mm(x0 + 1.27 * (n // 2 - 1)), mm(y0 - (7.62 if n <= 20 else 15.24) / 2)))
             r.SetTextAngleDegrees(0)
@@ -138,7 +138,7 @@ def silk(b):
         elif ref.startswith("JP"):
             r.SetPosition(pcbnew.VECTOR2I(mm(x0 + 0.65), mm(y0 - 2.0))); r.SetTextAngleDegrees(0)
         elif ref == "J1":
-            r.SetPosition(pcbnew.VECTOR2I(mm(127), mm(128.2)))
+            r.SetPosition(pcbnew.VECTOR2I(mm(CFG["ref_j1"][0]), mm(CFG["ref_j1"][1])))
 
 def main():
     b = pcbnew.LoadBoard(PCB)
@@ -162,12 +162,12 @@ def main():
         front = pad.IsOnLayer(pcbnew.F_Cu)
         layer = pcbnew.F_Cu if front else pcbnew.B_Cu
         px = x + mm(0.625 if front else -0.625)  # mesmo deslocamento dos stubs de sinal (route_nes.py)
-        for (x1, y1, x2, y2) in ((x, 129.0, x, 128.7), (x, 128.7, px, 127.6), (px, 127.6, px, 126.2)):
+        for (x1, y1, x2, y2) in ((x, 129.0 + DY, x, 128.7 + DY), (x, 128.7 + DY, px, 127.6 + DY), (px, 127.6 + DY, px, 126.2 + DY)):
             t = pcbnew.PCB_TRACK(b)
             t.SetStart(pcbnew.VECTOR2I(int(x1) if x1 > 1e5 else mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(int(x2) if x2 > 1e5 else mm(x2), mm(y2)))
             t.SetWidth(mm(0.4)); t.SetLayer(layer); t.SetNet(gnd); b.Add(t)
         v = pcbnew.PCB_VIA(b)
-        v.SetPosition(pcbnew.VECTOR2I(int(px), mm(126.2))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
+        v.SetPosition(pcbnew.VECTOR2I(int(px), mm(126.2 + DY))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
         v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(gnd); b.Add(v)
     drop_dangling_vias(b)
     stitch(b)
