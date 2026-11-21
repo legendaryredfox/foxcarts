@@ -11,7 +11,7 @@ Arquivos: `gerbers-v1.0/` (gerbers + `foxcart.drl`) e `foxcart-v1.0-gerbers.zip`
 | Camadas | 2 |
 | Dimensões | 90,0 × 56,8 mm (contorno com aba, ver `docs/contorno.md`) |
 | Quantidade | 5 |
-| Espessura | **1,2 mm** (D3; confirmar com paquímetro num cartucho real) |
+| Espessura | **1,2 mm** (nesdev, medida com paquímetro, ±0,05 mm; D28) |
 | Acabamento | HASL sem chumbo |
 | Cobre | Padrão da JLCPCB (**PENDENTE** conferir na tela de pedido; o projeto assume o peso padrão) |
 | Cor da máscara | **Verde** (decidido pelo agente por delegação do usuário, 2026-11-21: é a cor padrão da JLCPCB, sem acréscimo; o render 3D já usa verde) |
@@ -22,7 +22,7 @@ Arquivos: `gerbers-v1.0/` (gerbers + `foxcart.drl`) e `foxcart-v1.0-gerbers.zip`
 
 1. **Chanfro + HASL.** A build guide do `emeargt/nes-cnrom` (placa de cartucho NES encomendada na JLCPCB) usa **ENIG + "gold fingers com chanfro de 45°" + 1,2 mm**, o que indica que o chanfro é oferecido junto com o ouro; com HASL **não confirmado**. Com HASL sem chumbo (decisão atual, CLAUDE.md seção 1) ele pode não estar disponível. Opções: (a) pedir HASL sem chanfro e chanfrar a borda com lixa fina em casa (a placa de 1,2 mm entra no slot sem o chanfro, mas o encaixe é mais duro); (b) trocar para ENIG e pagar o acréscimo. **Decisão do usuário.** Confirmar na tela de pedido atual; as opções mudam.
 2. **Desgaste.** HASL sem chumbo desgasta rápido em contatos inseridos muitas vezes. Para uso frequente, ENIG é melhor.
-3. **Espessura.** 1,2 mm vem das placas medidas (nesdev, `Gumball2415/NES-Famicom-Cartridge-Dimensions`); não há medida em cartucho real do usuário. Conferir antes de pedir.
+3. **Espessura.** 1,2 mm confirmado na nesdev (página "Famicom cartridge dimensions", ±0,05 mm, paquímetro; D28). Não há medida em cartucho real do usuário; conferir antes de pedir é opcional.
 4. **Recortes do contorno** (entalhes laterais e rasgo interno): mantidos, ver D19. O usuário corrigiu uma remoção anterior; a carcaça usa esses pontos.
 5. **Visualizador independente.** Não havia `gerbv` na máquina e a instalação de um visualizador foi negada pelo ambiente; só conferi o `Edge_Cuts` em texto (contorno fechado, 20 segmentos). Antes de enviar, abrir o zip no visualizador de gerbers da própria JLCPCB (ou `gerbv`/KiCad Gerber Viewer) e conferir: contorno com os 3 recortes, abertura de máscara sobre os 60 fingers e nada de cobre sob eles além dos pads. **PENDENTE.**
 

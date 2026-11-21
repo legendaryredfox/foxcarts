@@ -40,7 +40,7 @@ O arquivo `open-nes-famicom-flashcart.md` na raiz é uma pesquisa de projetos ex
 | Flash | SST39SF040 (512 KB, 5 V, **DIP-32**, ID `0xBFB7`). SST39SF010A/020A (DIP-32) como variantes menores |
 | CHR | CHR-RAM em SRAM DIP (ex.: 62256, 32 KB). CHR-ROM só se um mapper futuro exigir |
 | Tensão | 5 V (alimentada pelo console) |
-| Fabricação | JLCPCB, 2 camadas, HASL sem chumbo, lote de 5. **Espessura 1,2 mm** (nesdev: placas HVC; CoolGirl, FME-7 dev board e one_chip_pico, todos pedidos na JLCPCB, usam 1,2 mm; confirmar com paquímetro se o usuário tiver um cartucho) |
+| Fabricação | JLCPCB, 2 camadas, HASL sem chumbo, lote de 5. **Espessura 1,2 mm** (confirmado na nesdev em 2026-11-21, medida com paquímetro, ±0,05 mm: páginas "NES cartridge dimensions" e "Famicom cartridge dimensions"; D28; o usuário pode conferir com paquímetro se tiver um cartucho) |
 | Estrutura do repo | Igual ao `oscr_minimal` (seção 3) |
 | Idioma | Documentação e silkscreen em português do Brasil. Nomes próprios (NES, Famicom, SST39SF040, 74HC...) ficam como estão |
 
@@ -178,7 +178,7 @@ Pare e peça confirmação do usuário ao final de cada fase marcada com ⏸.
 | 6. Fabricação | `famicom/fab/` com gerbers, drill, BOM, zip | Gerbers em visualizador independente; chanfro e acabamento definidos no `PEDIDO.md` ⏸ |
 | 7. Montagem e teste | `docs/montagem.md`, `docs/teste.md` | Revisado pelo usuário |
 | 8. Primeira gravação | ROM de teste mapper 30 gravada pelo `oscr_minimal` e executada no Famicom | Logs do usuário; ver seção 11 |
-| 9. NES | `nes/`, mesma estrutura (72 pinos, PCB maior, 1,6 mm provável) | Decisão do usuário para abrir a fase |
+| 9. NES | `nes/`, mesma estrutura (72 pinos, PCB maior, 1,2 mm confirmado na nesdev, D28) | Decisão do usuário para abrir a fase |
 
 Faça um commit git ao fim de cada fase quando o repo estiver sob git.
 
