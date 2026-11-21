@@ -69,6 +69,13 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 
 - [ ] Mega Drive (próximo alvo), depois SNES (tentativa de Super FX com processador alternativo; exige exceção à regra de MCU/FPGA).
 
+## Famicom e NES v1.1: flash em PLCC-32 (D33, decisão de 2026-11-21)
+
+- [ ] `_lib`: footprint `PLCC-32_THT-Socket` feito (2026-11-21); falta o símbolo/ligação de footprint (os números dos pinos são os mesmos do DIP-32).
+- [ ] Famicom v1.1: trocar o footprint da flash, relayout, DRC 0, gerbers, BOM, `PEDIDO.md`.
+- [ ] NES v1.1: idem, pelos scripts (`gen_nes.py`, `layout_nes.py`, `build_nes.sh`).
+- [ ] Escolher e conferir o soquete (altura na carcaça, disponibilidade) e o extrator de PLCC.
+
 ## Fase 9 — NES (v2) e mappers extras
 
 - [x] (2026-11-21) `nes/docs/pinmap.md` (rascunho, 3 fontes, aguarda aprovação ⏸) e clones em `vendor/`. D-N1 decidido; footprint, esquemático e layout do NES feitos (2026-11-21, ERC 0, DRC 0); gerbers e BOM gerados, não enviados. Falta: aprovação do pinmap/CIC, medir cartucho NES real, revisão do usuário.

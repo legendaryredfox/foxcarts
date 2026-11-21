@@ -36,7 +36,7 @@ Atualizado: 2026-11-18.
 
 ## Pendências do usuário
 
-- **SST39SF040 DIP-32 em fim de vida (D32):** decidir entre comprar estoque agora, usar PLCC-32 ou trocar de chip; conferir preço e estoque em AliExpress, Mercado Livre e LCSC (`docs/referencia/disponibilidade.md`).
+- **SST39SF040 DIP-32 em fim de vida (D32):** decidido migrar para PLCC-32 em soquete THT (D33). Falta fazer: v1.1 do Famicom e do NES (trocar o footprint da flash, relayout, DRC, gerbers) e o Mega Drive já com PLCC. Conferir preço e estoque do chip PLCC e do soquete em AliExpress, Mercado Livre e LCSC (`docs/referencia/disponibilidade.md`).
 
 - Mega Drive (D30, D31): aprovar `megadrive/docs/pinmap.md` (⏸); opcional: medir um cartucho Mega Drive (dedos, altura da carcaça).
 

@@ -8,6 +8,7 @@ Biblioteca `foxcarts.pretty` (KiCad 10).
 | `NES_Edge_72` | Gerado por `tools/gen_nes.py`. Medidas dos 72 contatos (passo 2,50 mm, 2 × 12 mm; alimentação 3 × 12 mm) e da janela de máscara recriadas a partir de `Gumball2415/NES-Famicom-Cartridge-Dimensions`, placa `NES-EWROM-01` (medida pelo autor do repositório) | TAPR OHL v1.0, Copyright 2007 TAPR (http://www.tapr.org/OHL). Aviso mantido aqui e no script |
 | `DIP-8_W7.62mm_Socket` | Cópia da biblioteca oficial do KiCad (`Package_DIP`) | CC-BY-SA 4.0 com exceção de footprints do KiCad |
 | `DIP-14/16/20_W7.62mm_Socket`, `DIP-28_W7.62mm_Socket`, `DIP-28_W15.24mm_Socket`, `DIP-32_W15.24mm_Socket` | Cópia da biblioteca oficial do KiCad (`Package_DIP`) | CC-BY-SA 4.0 com exceção de footprints do KiCad |
+| `PLCC-32_THT-Socket` | Cópia da biblioteca oficial do KiCad (`Package_LCC`; descrição cita o desenho Assmann ASS 0981 CO: corpo 18,10 × 20,65 mm, furos a 2,54 mm, pino de 0,8 mm) | CC-BY-SA 4.0 com exceção de footprints do KiCad |
 | `C_Disc_D5.0mm_W2.5mm_P5.00mm` | Biblioteca oficial do KiCad (`Capacitor_THT`) | idem |
 | `SolderJumper-2/3_P1.3mm_Open_Pad1.0x1.5mm` | Biblioteca oficial do KiCad (`Jumper`) | idem |
 

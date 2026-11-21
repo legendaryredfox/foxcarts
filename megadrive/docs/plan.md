@@ -24,7 +24,7 @@ Base: `megadrive/docs/spec.md`, `CLAUDE.md` seção 9 (fases e ⏸) e o método 
 
 ## Fase M2 — Esquemático conceitual ⏸ (MD-2)
 
-- [ ] Blocos: conector, 4× SST39SF040 em soquete (2 pares), decodificação do par (74HC139 ou lógica mínima), `/CART` ao GND, desacoplamento.
+- [ ] Blocos: conector, 4× SST39SF040 em **soquete PLCC-32 THT** (2 pares; D33), decodificação do par (74HC139 ou lógica mínima), `/CART` ao GND, desacoplamento.
 - [ ] Variante com save: SRAM 62256 SOP-28 + CR2032 (D31, exceção à regra de bateria), `$A130F1`, `/CAS2`; o footprint SOIC-28 também aceita FRAM FM1808B-SG; circuito da bateria (diodos, `/CE` em baixa) a definir em M2.
 - [ ] BOM THT com disponibilidade e duas fontes por linha.
 - **Saída:** blocos e BOM aprovados.
@@ -32,7 +32,7 @@ Base: `megadrive/docs/spec.md`, `CLAUDE.md` seção 9 (fases e ⏸) e o método 
 ## Fase M3 — Footprints ⏸
 
 - [ ] `_lib/foxcarts.pretty/MD_Edge_64.kicad_mod` (2×32 pads; medidas do cartucho real e de fonte pública, **atribuição se vier de repositório**) e símbolo no `_lib/foxcarts.kicad_sym`.
-- [ ] Reaproveitar DIP-32 soquete e DIP-28.
+- [ ] Reaproveitar `PLCC-32_THT-Socket` (já em `_lib/`, D33) e DIP-28.
 - [ ] Contorno do corpo (a medir) e aba; pesquisar o perfil do cartucho MD (largura, recortes).
 
 ## Fase M4 — Esquemático

@@ -16,7 +16,7 @@ Várias versões por capacidade, cada uma com e sem save. **Regra do usuário (D
 
 | Variante | ROM | Proposta de flash | THT? | Estado |
 |---|---|---|---|---|
-| **MD-2** | até 2 MB | 4× SST39SF040 (5 V) em soquete DIP-32, 2 pares de 8 bits | **Sim, todo THT** | Primeira a fazer |
+| **MD-2** | até 2 MB | 4× SST39SF040-70-4C-NHE (5 V, **PLCC-32** em soquete THT, D33), 2 pares de 8 bits | **Sim, todo THT** (soquete de furo passante) | Primeira a fazer |
 | **MD-4** | até 4 MB | (a) 1× flash 3,3 V de 32 Mbit em **SOP-44** (como o MD-Flash-Cart-4MB: `29LV320-SOP44` + AMS1117-3.3 + 100 nF, testado pelo autor) ou (b) 4× AM29F800B 5 V em SOP-44 (provável EOL) ou (c) 8× SST39SF040 em THT (não cabe) | SMD fácil (SOP-44, passo 1,27 mm) | **PENDENTE** M1: peça exata, estoque no Brasil e se o 3,3 V aceita o barramento de 5 V sem conversor (README do MD-Flash-Cart-4MB liga direto; conferir os valores máximos do datasheet) |
 | **MD-8** | até 8 MB | 1× flash de 64 Mbit (S29GL064N, M29W640, MX29LV640) em **TSOP-48** + mapper estilo SSF2 + conversores de nível (o Open-ED usa SN74LVTH162245) | Não (TSOP-48 de 0,5 mm; sem versão fácil conhecida) | **PENDENTE** M1; exceção SMD aprovada por regra (D31) |
 | **MD-10** | até 10 MB, **para homebrew** (D31) | Sem requisito de compatibilidade com Paprium nem `/DTACK`. Opções: 1× chip de 128 Mbit (16 MB, 10 MB úteis) ou 8 MB + 2 MB em dois chips | Não | **PENDENTE** M1 |
@@ -35,7 +35,7 @@ Cada capacidade existe **sem save** (A) e **com save** (B; ver M8). Nomes de pas
 | M4 | O jogo vê cabeçalho `SEGA` em `$100` e checksum válido: é conteúdo da ROM, não hardware | ROM de teste |
 | M5 | Presença do cartucho: `/CART` (B32) ligado ao GND | `melhorias-megadrive-hardware.md` (HW-MD-2) |
 | M6 | A flash recebe escrita do gravador pelo conector: `/UWR`, `/LWR` ou `/WE` conforme o chip; **escrita pelo 68000 do console não é requisito** | gravador |
-| M7 | Flash em soquete (DIP-32) no MD-2, para troca e gravação externa | inspeção |
+| M7 | Flash em soquete (PLCC-32 de furo passante, D33) no MD-2, para troca e gravação externa | inspeção |
 | M8 | **Variantes com save:** SRAM de 32 KB (62256, DIP-28) no byte baixo, habilitada por `$A130F1` bit 0 e selecionada em `$200000` (**PENDENTE** confirmar mapa); **SRAM 62256 em SOP-28 + bateria CR2032** (D31, revisado: a FRAM passa do limite de R$ 12 de diferença); o footprint SOIC-28 também aceita **FM1808B-SG** (FRAM, 5 V, sem bateria) como opção do usuário | jogo de teste que lê e escreve save |
 | M9 | **MD-8 e MD-10:** mapper de bancos com registradores no espaço `$A130xx` (SSF2: janelas de 512 KB em `$A130F3`–`$A130FF`, segundo o `md_rewriter/docs/CART_SUPPORT.md`) | **PENDENTE** confirmar em fonte primária |
 
