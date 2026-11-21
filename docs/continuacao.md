@@ -19,7 +19,9 @@ Atualizado: 2026-11-18.
 
 - **Fase 6 (preparação, 2026-11-21)**: recortes do contorno mantidos (D19; houve uma remoção e uma restauração, a placa voltou ao estado do commit `1efe989`). DRC 0/0, ERC 0, `check_netlist.py` OK. Gerbers, drill, zip (`famicom/fab/`), `bom-v1.0.csv`; `PEDIDO.md` (D20: verde, HASL, sem chanfro pago), `famicom/docs/bom.md`, `montagem.md`, `teste.md` (rascunhos). Descrição do repositório e título do README não limitam o projeto a NES/Famicom. **Nada enviado à JLCPCB.** Falta: revisão visual do usuário (⏸ fase 5), abrir o zip num visualizador independente, preços/fornecedores da BOM, medir espessura da PCB e pinos 31/45/46 num cartucho real, aprovar a fase 6.
 
-- **Gravador (2026-11-21)**: o usuário decidiu usar o `oscr_minimal` (D22). G0 cancelada; guia do Uno arquivado em `tools/gravador_uno/`. TommyPROM clonado em `vendor/` (uso autorizado, D21). Fase 8 depende de o usuário encomendar `oscr_minimal/boards/famicom` (v1.1, revisar layout antes). Roteiro de bancada: `oscr_minimal/docs/referencia/teste-de-bancada.md`.
+- **Gravador (2026-11-21)**: o usuário decidiu usar o `oscr_minimal` (D22). G0 (gravador Uno) segue no escopo com prioridade baixa; guia de protoboard em rascunho em `tools/gravador_uno/`, shield KiCad não feito. TommyPROM clonado em `vendor/` (uso autorizado, D21). Fase 8 depende de o usuário encomendar `oscr_minimal/boards/famicom` (v1.1, revisar layout antes). Roteiro de bancada: `oscr_minimal/docs/referencia/teste-de-bancada.md`.
+
+- **Fase 9, NES (2026-11-21)**: aberta pelo usuário. `nes/docs/pinmap.md` (72 pinos; n, o e c concordam; rascunho aguardando aprovação). **Decisão pendente do usuário: CIC (D-N1)**. Clones novos em `vendor/`: `nes-cnrom`, `Cartridge-NES`. Próximo: footprint 72 pinos (passo 2,50 mm, D-N2), esquema NES reaproveitando a lógica do Famicom, medidas (D-N3).
 
 ## Como retomar
 

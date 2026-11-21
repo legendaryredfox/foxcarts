@@ -29,7 +29,7 @@ O arquivo `open-nes-famicom-flashcart.md` na raiz é uma pesquisa de projetos ex
 | Tema | Decisão |
 |---|---|
 | Arquitetura | Flash paralela NOR + lógica 74HC/GAL em DIP. Sem FPGA, sem CPLD, sem MCU no cartucho |
-| Gravação | **Pelo gravador `oscr_minimal`** (seção 2), pelo próprio slot do cartucho, com o cartucho fora do console. O cartucho não tem USB nem MCU. **Decisão do usuário (2026-11-21): o gravador é o `oscr_minimal`; o gravador de apoio com Arduino Uno + TommyPROM foi descartado** (o guia em `tools/gravador_uno/` fica só como arquivo/reserva). O usuário **não tem TL866/T48**. Roteiro de bancada do lado do gravador: `oscr_minimal/docs/referencia/teste-de-bancada.md`, seção "Gravação em flash de NES (cartucho foxcarts, mapper 30)" |
+| Gravação | **Pelo gravador `oscr_minimal`** (seção 2), pelo próprio slot do cartucho, com o cartucho fora do console. O cartucho não tem USB nem MCU. **Decisão do usuário (2026-11-21): o gravador é o `oscr_minimal`; o gravador de apoio com Arduino Uno + TommyPROM (`tools/gravador_uno/`) continua no escopo, mas com PRIORIDADE BAIXA (2026-11-21: "pode fazer, mas despriorizar"; não bloqueia nada)**. O usuário **não tem TL866/T48**. Roteiro de bancada do lado do gravador: `oscr_minimal/docs/referencia/teste-de-bancada.md`, seção "Gravação em flash de NES (cartucho foxcarts, mapper 30)" |
 | Console | **Famicom primeiro** (60 pinos). NES (72 pinos) em fase posterior |
 | Mapper alvo da fase 1 | **30 (UNROM 512 / NES Maker)**: é o único com gravação em flash já implementada no OSCR (seção 2). |
 | Outros mappers (0, 2, 3, 7, depois 1 e 4) | Desejo do usuário (2026-11-18): **todos, desde que não aumente o custo**. Regra: a placa não ganha chip extra por isso. Só entram o que custa zero na BOM: footprints não montados (DNP) e jumpers de solda. Mappers sem gravação no OSCR dependem de código novo no `oscr_minimal` (nota em `oscr_minimal/docs/planos/cartuchos-foxcarts.md`) |
@@ -87,7 +87,7 @@ O código do OSCR (`NES.cpp`, `NESmaker_*`) define o que a PCB tem que fazer. Le
 │   ├── referencia/              # mapper30.md, flash-sst39sf040.md, pinout dos conectores, gravacao.md
 │   └── historico/               # pesquisas e revisões datadas
 ├── tools/                       # check_netlist.py e afins
-│   └── gravador_uno/            # ARQUIVADO (2026-11-21): guia de reserva com Arduino Uno + TommyPROM; o gravador é o oscr_minimal (docs/referencia/gravador-uno.md)
+│   └── gravador_uno/            # gravador de apoio (Arduino Uno + TommyPROM), PRIORIDADE BAIXA; o gravador principal é o oscr_minimal (docs/referencia/gravador-uno.md)
 └── vendor/                      # (opcional) clones só de leitura: famicart, Cartridge-NES, nes-cnrom
 ```
 

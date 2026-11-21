@@ -1,6 +1,6 @@
 # Gravador de flash com Arduino Uno (guia de protoboard / placa perfurada)
 
-> **ARQUIVADO (2026-11-21):** o gravador do projeto é o `oscr_minimal` (D22). Este guia é só uma reserva e não será desenvolvido (sem shield KiCad).
+> **PRIORIDADE BAIXA (2026-11-21):** o gravador principal é o `oscr_minimal` (D22). Este gravador de apoio será feito, mas despriorizado.
 
 Estado: **rascunho de 2026-11-21, nada montado nem testado.** Mapa de ligações extraído do código do TommyPROM (commit `37189532`, clone local em `vendor/TommyPROM`, só leitura): `Configure.h`, `PromAddressDriver.cpp`, `PromDevice.cpp`, `PromDeviceSST39SF.cpp` e `docs/_docs/design-100-hardware.md`. Contexto e riscos: `docs/referencia/gravador-uno.md`.
 

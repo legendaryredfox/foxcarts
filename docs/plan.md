@@ -67,6 +67,7 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 
 ## Fase 9 — NES (v2) e mappers extras
 
+- [x] (2026-11-21) `nes/docs/pinmap.md` (rascunho, 3 fontes, aguarda aprovação ⏸) e clones em `vendor/`. Falta: D-N1 (CIC), medidas, footprints, esquema, layout.
 - [ ] `nes/` com o mesmo fluxo (72 pinos, PCB maior; medidas a pesquisar em `NES-EWROM-01` do repositório de referência).
 - [ ] Mappers extras (0/2/3/7): o que o `oscr_minimal` não grava vira tarefa de código no repositório dele.
 
@@ -81,7 +82,7 @@ Fase 1 → 2 → 3 → 4 → 5 → 6 → encomenda → 7 → 8. A placa do `oscr
 3. Tem Famicom.
 4. Licença: livre para uso não comercial (CC BY-NC-SA 4.0 hardware, PolyForm Noncommercial software).
 
-## Tarefa paralela G0 — Gravador Uno: **CANCELADA em 2026-11-21** (o usuário decidiu usar o `oscr_minimal`; o que já existe fica como arquivo/reserva)
+## Tarefa paralela G0 — Gravador Uno: **PRIORIDADE BAIXA** (2026-11-21: o gravador principal é o `oscr_minimal`; o usuário quer o gravador Uno também, mas despriorizado; fazer quando não houver nada mais importante)
 
 - [x] (2026-11-21) Baixar o TommyPROM em `vendor/` (só leitura); ler hardware e driver SST39SF.
 - [ ] Conferir datasheet oficial (5 V, tempos, comandos, pinout DIP-32). Licença do TommyPROM: **não encontrada** (D21).
