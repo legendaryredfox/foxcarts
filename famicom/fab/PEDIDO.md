@@ -1,0 +1,33 @@
+# Pedido JLCPCB, foxcarts Famicom v1.0
+
+Estado: **preparado em 2026-11-21, NÃO enviado.** Nada vai para a JLCPCB sem o usuário aprovar (fase 6 ⏸, CLAUDE.md seção 0).
+
+Arquivos: `gerbers-v1.0/` (gerbers + `foxcart.drl`) e `foxcart-v1.0-gerbers.zip` (o que se envia; sem `.gbrjob` nem o mapa de furos). Gerados com `kicad-cli` 10.0.8 a partir de `hardware-v1.0/foxcart.kicad_pcb`. Estado do projeto na geração: DRC 0 violações, 0 ligações abertas; ERC 0; `tools/check_netlist.py` OK.
+
+## Parâmetros do pedido
+
+| Campo | Valor |
+|---|---|
+| Camadas | 2 |
+| Dimensões | 90,0 × 56,8 mm (contorno com aba, ver `docs/contorno.md`) |
+| Quantidade | 5 |
+| Espessura | **1,2 mm** (D3; confirmar com paquímetro num cartucho real) |
+| Acabamento | HASL sem chumbo |
+| Cobre | Padrão da JLCPCB (**PENDENTE** conferir na tela de pedido; o projeto assume o peso padrão) |
+| Cor da máscara | **PENDENTE** (escolha do usuário) |
+| Dedos dourados / chanfro | **PENDENTE**: as opções de "gold fingers" e chanfro da JLCPCB dependem do acabamento escolhido e mudam com o tempo; não foram conferidas nesta máquina (sem acesso à tela de pedido). Ver aviso 1 |
+| Número do pedido na placa | **PENDENTE**: a placa não tem área de serigrafia reservada para o código; ver a opção na tela de pedido |
+
+## Avisos ao usuário
+
+1. **Chanfro + HASL.** O chanfro de borda da JLCPCB costuma ser oferecido junto com o acabamento em ouro (ENIG); **não confirmado**. Com HASL sem chumbo (decisão atual, CLAUDE.md seção 1) ele pode não estar disponível. Opções: (a) pedir HASL sem chanfro e chanfrar a borda com lixa fina em casa (a placa de 1,2 mm entra no slot sem o chanfro, mas o encaixe é mais duro); (b) trocar para ENIG e pagar o acréscimo. **Decisão do usuário.** Confirmar na tela de pedido atual; as opções mudam.
+2. **Desgaste.** HASL sem chumbo desgasta rápido em contatos inseridos muitas vezes. Para uso frequente, ENIG é melhor.
+3. **Espessura.** 1,2 mm vem das placas medidas (nesdev, `Gumball2415/NES-Famicom-Cartridge-Dimensions`); não há medida em cartucho real do usuário. Conferir antes de pedir.
+4. **Recortes do contorno** (entalhes laterais e rasgo interno): mantidos, ver D19. Se o usuário abrir um cartucho e vir que a carcaça não usa esses pontos, dá para removê-los antes do pedido.
+5. **Visualizador independente.** Não havia `gerbv` na máquina. Antes de enviar, abrir o zip no visualizador de gerbers da própria JLCPCB (ou `gerbv`/KiCad Gerber Viewer) e conferir: contorno com os 3 recortes, abertura de máscara sobre os 60 fingers e nada de cobre sob eles além dos pads. **PENDENTE.**
+
+## Conferido nos arquivos gerados
+
+- Camadas: `F.Cu`, `B.Cu`, máscaras, serigrafias, `Edge.Cuts`.
+- Furação: 2 diâmetros, 0,30 mm (vias) e 0,80 mm (furos de componente, todos PTH), em `foxcart.drl` (Excellon, mm, origem absoluta).
+- Fingers: máscara aberta (`--subtract-soldermask`), sem solda de máscara por cima.

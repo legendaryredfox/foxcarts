@@ -17,6 +17,8 @@ Atualizado: 2026-11-18.
 
 - **Fase 5, atualização 2026-11-20 (fim da sessão)**: roteamento concluído. DRC = 0 violações e 0 ligações abertas, ERC 0, `check_netlist.py` OK. D18 resolvido (nada sob os fingers). Renders 3D em `docs/img/`. Falta: revisão visual do usuário (⏸ fase 5), medir cartucho real (espessura, pinos 31/45/46), depois fase 6. Repositório publicado em `github.com/legendaryredfox/foxcarts`. Lembrete: o `save_board` do MCP reescreve o `.kicad_pro` (volta `solder_mask_bridge` para `error`); reaplicar `ignore`.
 
+- **Fase 6 (preparação, 2026-11-21)**: verificados os recortes do contorno (entalhes laterais e rasgo interno): só mecânicos, mantidos (D19; confirmar abrindo um cartucho real). Gerados `famicom/fab/gerbers-v1.0/`, `foxcart-v1.0-gerbers.zip`, `bom-v1.0.csv`; escritos `fab/PEDIDO.md`, `famicom/docs/bom.md`, `montagem.md`, `teste.md` (rascunhos). DRC/ERC/`check_netlist.py` limpos na geração. **Nada enviado à JLCPCB.** Falta: revisão visual do usuário (⏸ fase 5), abrir o zip num visualizador independente, decidir acabamento/chanfro/cor, preços e fornecedores da BOM, depois aprovar a fase 6. `famicom/hardware-v1.0/foxcart_drc_violations.json` (não versionado) é saída antiga do MCP (2026-11-18), pode ser apagado.
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.

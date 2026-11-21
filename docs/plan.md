@@ -50,7 +50,7 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 
 ## Fase 6 — Fabricação ⏸ (1 dia)
 
-- [ ] Gerbers, drill, BOM, zip em `famicom/fab/`; `PEDIDO.md` (1,2 mm, HASL sem chumbo, chanfro nos fingers).
+- [x] (gerado 2026-11-21, não enviado) Gerbers, drill, BOM, zip em `famicom/fab/`; `PEDIDO.md` (1,2 mm, HASL sem chumbo, chanfro nos fingers).
 - [ ] Visualizador independente; conferir o contorno.
 - [ ] Encomendar na JLCPCB **só com aprovação do usuário**.
 
