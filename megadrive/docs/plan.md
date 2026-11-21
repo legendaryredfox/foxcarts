@@ -1,0 +1,80 @@
+# Plano — foxcarts Mega Drive (rascunho)
+
+Base: `megadrive/docs/spec.md`, `CLAUDE.md` seção 9 (fases e ⏸) e o método do Famicom e do NES (`docs/plan.md`, D27). Rascunho de 2026-11-21. Nada iniciado. Marque o que for feito.
+
+**Ordem de variantes:** MD-2 sem save → MD-2 com save → MD-4 → MD-8 → MD-10 (cada uma depois de a decisão de exceção, Q-MD1 e Q-MD2, ser tomada). Uma placa de cada vez; ao fim de cada fase, commit.
+
+**Gravadores (D30):** `md_rewriter` primeiro, `oscr_minimal` depois.
+
+## Fase M0 — Preparação
+
+- [ ] Pasta `megadrive/` (`docs/`, `hardware-v1.0/`, `fab/`), `README.md` curto.
+- [ ] Responder Q-MD1, Q-MD3, Q-MD4 e Q-MD5 (spec seção 8); registrar em `docs/decisoes.md`.
+- [ ] Clonar em `vendor/` só leitura: `soniccd123/OpenDrive-Genesis`, `soniccd123/Genesis-FeRAM-Cart`, Open-ED (Krikzz). **Conferir a licença antes de usar qualquer coisa**; só estudo.
+
+## Fase M1 — Referência ⏸
+
+- [ ] Pinagem do conector de 64 pinos de **três fontes**, cruzadas: `oscr_minimal/boards/16_bits/docs/pinmap.md`, `md_rewriter/Hardware` (netlist EasyEDA) e fonte pública (ex. Plutiedev, SegaRetro, esquema de cartucho aberto). Gerar `megadrive/docs/pinmap.md` e listar divergências em `docs/decisoes.md`.
+- [ ] Confirmar o significado de `/CE0`, `/CAS0`, `/CAS2`, `/TIME`, `/ASEL`, `/LWR`, `/UWR`, `/OE`, `/AS`, `/CART`, `/VRES`, `/DTACK`.
+- [ ] Mapa de memória: ROM `$000000`–`$3FFFFF`, janela de SRAM e registrador `$A130F1`, SSF2 (`$A130F3`–`$A130FF`), região do Paprium.
+- [ ] Tempo de acesso de ROM do 68000 do MD e margem de uma SST39SF040-70 (e do 74HC/74HCT).
+- [ ] Como o `md_rewriter` e o `oscr_minimal` endereçam e gravam: palavras, `/UWR` e `/LWR`, ID, comandos `5555h`/`2AAAh` em pares de 8 bits. Escrever `docs/referencia/megadrive-gravacao.md`.
+- [ ] Medidas do cartucho e da carcaça (usuário mede; espessura, largura, recortes, passo). Pesquisar fonte primária; **não herdar 1,2 mm**.
+- **Saída:** pinmap aprovado, contrato com os gravadores fechado.
+
+## Fase M2 — Esquemático conceitual ⏸ (MD-2)
+
+- [ ] Blocos: conector, 4× SST39SF040 em soquete (2 pares), decodificação do par (74HC139 ou lógica mínima), `/CART` ao GND, desacoplamento.
+- [ ] Variante com save: SRAM 62256, `$A130F1`, `/CAS2`; bateria só com a aprovação do usuário (Q-MD3).
+- [ ] BOM THT com disponibilidade e duas fontes por linha.
+- **Saída:** blocos e BOM aprovados.
+
+## Fase M3 — Footprints ⏸
+
+- [ ] `_lib/foxcarts.pretty/MD_Edge_64.kicad_mod` (2×32 pads; medidas do cartucho real e de fonte pública, **atribuição se vier de repositório**) e símbolo no `_lib/foxcarts.kicad_sym`.
+- [ ] Reaproveitar DIP-32 soquete e DIP-28.
+- [ ] Contorno do corpo (a medir) e aba; pesquisar o perfil do cartucho MD (largura, recortes).
+
+## Fase M4 — Esquemático
+
+- [ ] Gerar com `tools/gen_md.py` (a criar; modelo `tools/gen_nes.py`): ERC 0.
+- [ ] `tools/check_netlist.py --board md`: 64 pinos, VCC/GND de todo CI, `/CE`/`/OE`/`/WE` das flash só das fontes previstas.
+
+## Fase M5 — Layout e roteamento ⏸
+
+- [ ] `tools/layout_md.py`, `route_md.py` (reaproveita `route_nes.py` e `route_astar.py`; lições do D27: pontos de teste nos fingers, `-mp 8`, MCP `import_ses`).
+- [ ] DRC 0; zonas de GND nas duas faces; altura dos soquetes versus carcaça.
+- [ ] Renders; revisão visual do usuário.
+
+## Fase M6 — Fabricação ⏸
+
+- [ ] Gerbers, BOM, zip e `PEDIDO.md` (espessura confirmada, acabamento, chanfro). **Nada vai à JLCPCB sem aprovação.**
+- [ ] Visualizador independente.
+
+## Fase M7 — Montagem e teste
+
+- [ ] `megadrive/docs/{bom,montagem,teste}.md`.
+- [ ] Continuidade, curto 5 V–GND, continuidade dos fingers aos CIs.
+
+## Fase M8 — Primeira gravação
+
+- [ ] **Via `md_rewriter`**: entrada de chip para o par SST39SF040, comandos `5555h`/`2AAAh` em 8 bits em paralelo, `boardLimit` do MD-2, ID `BFB7` repetido, `mdrewriter-cli`, ROM de teste, leitura de volta e CRC32. Mudança no código do `md_rewriter` é **tarefa do usuário** (repositório fora deste, somente leitura aqui); eu escrevo a nota de requisitos.
+- [ ] **Via `oscr_minimal`**: o mesmo no `MdFlash.cpp`, depois de o usuário encomendar `boards/16_bits`.
+- [ ] Rodar no Mega Drive real; logs em `docs/historico/`.
+
+## Fase M9 — MD-2 com save e variantes maiores (cada uma, depois de decidida)
+
+- [ ] MD-2 com save: SRAM, `$A130F1`, teste de persistência.
+- [ ] MD-4: flash de 16 bits (se Q-MD1 aprovar SMD) ou 8 soquetes.
+- [ ] MD-8: mapper SSF2 (registradores, janelas de 512 KB), flash de 8 MB.
+- [ ] MD-10: mapa do Paprium, `/DTACK`; só depois de Q-MD2 e pesquisa.
+
+## Dependências e caminho crítico
+
+M0 (respostas) → M1 (pinmap, medidas) → M2 → M3 → M4 → M5 → M6 → encomenda (aprovação) → M7 → M8. O caminho crítico do MD-2 é **M1**: sem medidas do cartucho e sem pinagem confirmada em três fontes não há footprint. O gravador `md_rewriter` já existe; a mudança de firmware é paralela a M2–M6.
+
+## Pendências do usuário (para destravar M1)
+
+- Q-MD1 a Q-MD5 (spec seção 8).
+- Um cartucho Mega Drive original ou repro para medir (espessura, largura, passo dos contatos) e a carcaça.
+- Confirmar que a unidade do `md_rewriter` está disponível para o teste e quem altera o firmware dele.

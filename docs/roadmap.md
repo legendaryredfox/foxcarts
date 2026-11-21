@@ -6,7 +6,7 @@ Ordem: **Famicom (feito em rascunho) → NES (em andamento) → Mega Drive → S
 |---|---|---|
 | Famicom (60 pinos) | PCB roteada, DRC 0; aguarda revisão do usuário e aprovação da fase 6 | `famicom/` |
 | NES (72 pinos) | Esquemático feito (ERC 0), layout em andamento | `nes/`, `nes/docs/` |
-| Mega Drive | **Próximo alvo.** Nada iniciado | Referências no `~/development/hardware`: `md_rewriter` (backup/restauração e gravação de ROMs e saves em cartuchos flash de terceiros), `oscr_minimal/docs/planos/melhorias-megadrive*.md`, `oscr_minimal/docs/planos/adaptador-passante-pier-solar.md`, `oscr_minimal/docs/planos/placas-cartuchos-open-source-roms-especiais.md` (lista de projetos abertos de Mega Drive, ex. OpenDrive-Genesis, Open-ED; **não verificados por nós**) |
+| Mega Drive | **Próximo alvo.** Spec e plano em rascunho: `megadrive/docs/spec.md`, `plan.md` (D30). Variantes até 2/4/8/10 MB, com e sem save; gravadores `md_rewriter` e `oscr_minimal` | Referências no `~/development/hardware`: `md_rewriter` (backup/restauração e gravação de ROMs e saves em cartuchos flash de terceiros), `oscr_minimal/docs/planos/melhorias-megadrive*.md`, `oscr_minimal/docs/planos/adaptador-passante-pier-solar.md`, `oscr_minimal/docs/planos/placas-cartuchos-open-source-roms-especiais.md` (lista de projetos abertos de Mega Drive, ex. OpenDrive-Genesis, Open-ED; **não verificados por nós**) |
 | SNES | Depois do Mega Drive | Ver abaixo |
 
 ## SNES: cartuchos com Super FX e "processador alternativo"
