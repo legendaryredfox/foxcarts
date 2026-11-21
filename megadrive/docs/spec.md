@@ -36,7 +36,7 @@ Cada capacidade existe **sem save** (A) e **com save** (B; ver M8). Nomes de pas
 | M5 | Presença do cartucho: `/CART` (B32) ligado ao GND | `melhorias-megadrive-hardware.md` (HW-MD-2) |
 | M6 | A flash recebe escrita do gravador pelo conector: `/UWR`, `/LWR` ou `/WE` conforme o chip; **escrita pelo 68000 do console não é requisito** | gravador |
 | M7 | Flash em soquete (DIP-32) no MD-2, para troca e gravação externa | inspeção |
-| M8 | **Variantes com save:** SRAM de 32 KB (62256, DIP-28) no byte baixo, habilitada por `$A130F1` bit 0 e selecionada em `$200000` (**PENDENTE** confirmar mapa); **FRAM FM1808B-SG** (SOIC-28, 5 V, 32 KB; D31) com footprint que também aceita SRAM em SOP-28 e bateria CR2032 (DNP) | jogo de teste que lê e escreve save |
+| M8 | **Variantes com save:** SRAM de 32 KB (62256, DIP-28) no byte baixo, habilitada por `$A130F1` bit 0 e selecionada em `$200000` (**PENDENTE** confirmar mapa); **SRAM 62256 em SOP-28 + bateria CR2032** (D31, revisado: a FRAM passa do limite de R$ 12 de diferença); o footprint SOIC-28 também aceita **FM1808B-SG** (FRAM, 5 V, sem bateria) como opção do usuário | jogo de teste que lê e escreve save |
 | M9 | **MD-8 e MD-10:** mapper de bancos com registradores no espaço `$A130xx` (SSF2: janelas de 512 KB em `$A130F3`–`$A130FF`, segundo o `md_rewriter/docs/CART_SUPPORT.md`) | **PENDENTE** confirmar em fonte primária |
 
 ## 4. Requisitos não funcionais
@@ -83,7 +83,7 @@ Respondidas (D31):
 
 - **Q-MD1 (SMD):** THT sempre que der; onde não der, SMD, preferindo o mais fácil de instalar.
 - **Q-MD2 (10 MB):** levando em conta homebrews. Sem Paprium, sem `/DTACK`.
-- **Q-MD3 (save):** o agente escolhe por custo e benefício; se o estável não for muito mais caro, usar o estável. **Escolhido: FRAM FM1808B-SG** (SOIC-28, 5 V, 32 KB, pinagem de SRAM de 28 pinos). Preços de snapshots de busca em 2026-11-21, a conferir: Digi-Key UK £7,78; Future US$ 7,85 (27 un.); RS £10,22; LCSC US$ 12,78 (estoque 16). Referência: um projeto de cartucho de SRAM com bateria estima a diferença em US$ 6 contra US$ 12–13 da FRAM. Bateria CR2032 vira opção DNP.
+- **Q-MD3 (save):** o agente escolhe por custo e benefício, com a régua do usuário: **"muito mais caro" = mais de R$ 12 de diferença por cartucho**; abaixo disso, usar o estável. Resultado: SRAM 62256 SOP-28 (cerca de US$ 1,8 a 5 em LCSC/Mouser UK) contra FRAM FM1808B-SG (US$ 8 a 13: Digi-Key UK £7,78, Future US$ 7,85, RS £10,22, LCSC US$ 12,78, Farnell € 9,92), diferença de cerca de US$ 4 a 9, **acima de R$ 12** (cotação não conferida; qualquer cotação plausível passa do limite) e ainda sem impostos de importação. **Escolhido: SRAM + CR2032**. Exceção explícita à regra "sem bateria" da fase 1 (CLAUDE.md seção 5), pedida pelo usuário ao delegar a escolha. O footprint aceita FRAM no lugar da SRAM; o usuário pode montar a FRAM se quiser.
 - **Q-MD4 (medidas):** o usuário tem Mega Drive e cartuchos mas pediu para pegar da internet e dos repositórios locais. Feito em `medidas.md` e `pinmap.md`.
 - **Q-MD5 (carcaça):** as variantes podem crescer além do corpo original se couberem na carcaça.
 
@@ -92,4 +92,4 @@ Ainda abertas (para a fase M1, sem bloquear o MD-2):
 - Dimensões do dedo (2,0 × 6,5 ou 1,52 × 6,0 mm) e altura da carcaça (60 ou 66 mm).
 - O significado de `/ASEL`, `/CAS0` e `/CE_HI` (o Sega Retro bloqueou a leitura automática).
 - Peça, estoque e tensão de entrada do flash de 4 MB em SOP-44 (MD-4), e a escolha para 8 MB e 10 MB.
-- Preço do FM1808B no Brasil (importação) e se vale a variante com SRAM + bateria só como opção barata.
+- Preço em reais (com importação) de SRAM SOP-28, FM1808B-SG, porta-pilha e CR2032, para fechar a régua de R$ 12.

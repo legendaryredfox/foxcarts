@@ -25,7 +25,7 @@ Base: `megadrive/docs/spec.md`, `CLAUDE.md` seção 9 (fases e ⏸) e o método 
 ## Fase M2 — Esquemático conceitual ⏸ (MD-2)
 
 - [ ] Blocos: conector, 4× SST39SF040 em soquete (2 pares), decodificação do par (74HC139 ou lógica mínima), `/CART` ao GND, desacoplamento.
-- [ ] Variante com save: FRAM FM1808B-SG (SOIC-28), `$A130F1`, `/CAS2`; footprint também aceita SRAM SOP-28 e CR2032 DNP (D31).
+- [ ] Variante com save: SRAM 62256 SOP-28 + CR2032 (D31, exceção à regra de bateria), `$A130F1`, `/CAS2`; o footprint SOIC-28 também aceita FRAM FM1808B-SG; circuito da bateria (diodos, `/CE` em baixa) a definir em M2.
 - [ ] BOM THT com disponibilidade e duas fontes por linha.
 - **Saída:** blocos e BOM aprovados.
 
