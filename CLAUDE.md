@@ -80,6 +80,7 @@ O código do OSCR (`NES.cpp`, `NESmaker_*`) define o que a PCB tem que fazer. Le
 │   ├── fab/                     # gerbers-<versão>/, bom-<versão>.csv, zip para a JLCPCB, PEDIDO.md
 │   └── docs/                    # pinmap.md (FONTE DA VERDADE), bom.md, montagem.md, teste.md
 ├── nes/                         # variante NES (72 pinos) — fase posterior; mesma estrutura
+├── megadrive/                   # variante Mega Drive (64 pinos); scaffold, spec e plano em rascunho (D30, D31)
 ├── _lib/                        # símbolos e footprints KiCad compartilhados (edge fingers 60p e 72p, DIP, SRAM...)
 ├── docs/
 │   ├── decisoes.md              # log de decisões e desvios (D1, D2...)

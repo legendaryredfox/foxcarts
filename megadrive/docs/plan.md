@@ -8,7 +8,7 @@ Base: `megadrive/docs/spec.md`, `CLAUDE.md` seção 9 (fases e ⏸) e o método 
 
 ## Fase M0 — Preparação
 
-- [ ] Pasta `megadrive/` (`docs/`, `hardware-v1.0/`, `fab/`), `README.md` curto.
+- [x] Pasta `megadrive/` (`docs/`, `hardware-v1.0/` com projeto KiCad vazio de 1,6 mm, `fab/`), `README.md` (scaffold, 2026-11-21).
 - [x] Q-MD1 a Q-MD5 respondidas (2026-11-21, D31); medidas e pinmap em rascunho (`medidas.md`, `pinmap.md`).
 - [ ] Clonar em `vendor/` só leitura: `soniccd123/OpenDrive-Genesis`, `soniccd123/Genesis-FeRAM-Cart`, Open-ED (Krikzz). **Conferir a licença antes de usar qualquer coisa**; só estudo.
 
