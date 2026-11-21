@@ -1,4 +1,4 @@
-# Teste, foxcarts NES v1.0 (rascunho)
+# Teste, foxcarts NES v1.1 (rascunho)
 
 Mesmos quatro passos do Famicom (`famicom/docs/teste.md`), trocando a pinagem para `nes/docs/pinmap.md` (72 pinos). Diferenças:
 

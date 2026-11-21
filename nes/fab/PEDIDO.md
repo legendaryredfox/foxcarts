@@ -1,8 +1,8 @@
-# Pedido JLCPCB, foxcarts NES v1.0
+# Pedido JLCPCB, foxcarts NES v1.1 (flash em PLCC-32, D33)
 
 Estado: **gerbers gerados em 2026-11-21, NÃO enviados.** Nada vai para a JLCPCB sem o usuário aprovar (fase 6 ⏸, CLAUDE.md seção 0).
 
-Arquivos: `gerbers-v1.0/` e `foxcart-v1.0-gerbers.zip` (gerbers + `foxcart.drl`; sem `.gbrjob` nem mapa de furos), gerados com `kicad-cli` 10.0.8 a partir de `nes/hardware-v1.0/foxcart.kicad_pcb`. Estado na geração: DRC 0 violações, 0 ligações abertas, paridade com o esquemático 0; `tools/check_netlist.py --board nes` OK.
+Arquivos: `gerbers-v1.1/` e `foxcart-v1.1-gerbers.zip` (gerbers + `foxcart.drl`; sem `.gbrjob` nem mapa de furos), gerados com `kicad-cli` 10.0.8 a partir de `nes/hardware-v1.0/foxcart.kicad_pcb`. Estado na geração: DRC 0 violações, 0 ligações abertas, paridade com o esquemático 0; `tools/check_netlist.py --board nes` OK.
 
 | Campo | Valor |
 |---|---|

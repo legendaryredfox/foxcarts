@@ -246,14 +246,45 @@ def main():
         x = pad.GetPosition().x
         front = pad.IsOnLayer(pcbnew.F_Cu)
         layer = pcbnew.F_Cu if front else pcbnew.B_Cu
-        gdx = CFG.get("gnd_dx", 0.625)
-        px = x + mm(gdx if front else -gdx)  # deslocamento do stub de GND (sinais usam 0,625 em route_nes.py)
-        for (x1, y1, x2, y2) in ((x, 129.0 + DY, x, 128.7 + DY), (x, 128.7 + DY, px, 127.6 + DY), (px, 127.6 + DY, px, 126.2 + DY)):
+        def seg_dist(pt, a, c):
+            ax, ay, cx, cy = a.x, a.y, c.x, c.y
+            dx, dy = cx - ax, cy - ay
+            L2 = dx * dx + dy * dy
+            t_ = 0 if L2 == 0 else max(0, min(1, ((pt[0] - ax) * dx + (pt[1] - ay) * dy) / L2))
+            return ((pt[0] - (ax + t_ * dx)) ** 2 + (pt[1] - (ay + t_ * dy)) ** 2) ** 0.5
+        def clear_spot(pxx, vyy):
+            """via de GND (0,6) e stub: folga >= 0,25 mm de trilha/via/pad de outra rede"""
+            for t_ in b.GetTracks():
+                if t_.GetNetname() == "/GND":
+                    continue
+                if t_.Type() == pcbnew.PCB_VIA_T:
+                    c = t_.GetPosition()
+                    if ((pxx - c.x) ** 2 + (mm(vyy) - c.y) ** 2) ** 0.5 < mm(0.3 + t_.GetWidth(pcbnew.F_Cu) / 2e6 + 0.25):
+                        return False
+                else:
+                    for yy in (vyy, vyy + 0.8, vyy + 1.6):
+                        if seg_dist((pxx, mm(yy)), t_.GetStart(), t_.GetEnd()) < mm(0.3 + t_.GetWidth() / 2e6 + 0.25):
+                            return False
+            return True
+        vy0 = CFG.get("gnd_vy", 126.2) + DY
+        px, vy = None, vy0
+        for gdx in (CFG.get("gnd_dx", 0.625), 0.9, 1.1, 0.35, 0.0):
+            for dv in (0.0, -0.6, -1.2, -1.8):
+                cand = x + mm(gdx if front else -gdx)
+                if clear_spot(cand, vy0 + dv):
+                    px, vy = cand, vy0 + dv
+                    break
+            if px is not None:
+                break
+        if px is None:
+            print("AVISO: sem lugar livre para a via de GND do finger; usando o padrao")
+            px = x + mm(CFG.get("gnd_dx", 0.625) if front else -CFG.get("gnd_dx", 0.625))
+        for (x1, y1, x2, y2) in ((x, 129.0 + DY, x, 128.7 + DY), (x, 128.7 + DY, px, 127.6 + DY), (px, 127.6 + DY, px, vy)):
             t = pcbnew.PCB_TRACK(b)
             t.SetStart(pcbnew.VECTOR2I(int(x1) if x1 > 1e5 else mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(int(x2) if x2 > 1e5 else mm(x2), mm(y2)))
             t.SetWidth(mm(0.4)); t.SetLayer(layer); t.SetNet(gnd); b.Add(t)
         v = pcbnew.PCB_VIA(b)
-        v.SetPosition(pcbnew.VECTOR2I(int(px), mm(126.2 + DY))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
+        v.SetPosition(pcbnew.VECTOR2I(int(px), mm(vy))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
         v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(gnd); b.Add(v)
     drop_dangling_vias(b)
     stitch(b)

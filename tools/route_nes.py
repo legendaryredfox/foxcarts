@@ -60,6 +60,21 @@ def prep():
         sx0, sx1 = CFG["strip_x"]; sy = CFG["strip_ymax"]
         for xx, yy in ((sx0, 128.1 + DY), (sx1, 128.1 + DY), (sx1, sy), (sx0, sy)): o.Append(mm(xx), mm(yy))
         b.Add(z)
+    if CFG.get("gnd_keepout"):  # reserva o caminho do stub e da via de GND dos fingers (finish_nes.py) para o roteador nao passar rente
+        gdx = CFG.get("gnd_dx", 0.625); vy = CFG.get("gnd_vy", 126.2) + DY
+        for pad in fps["J1"].Pads():
+            if pad.GetNetname() != "/GND":
+                continue
+            front = pad.IsOnLayer(pcbnew.F_Cu)
+            px_ = pad.GetPosition().x / 1e6 + (gdx if front else -gdx)
+            for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                z = pcbnew.ZONE(b)
+                z.SetIsRuleArea(True); z.SetZoneName("reserva_gnd_dedo_%s_%d" % (pad.GetNumber(), layer))
+                z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowZoneFills(False)
+                z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False); z.SetLayer(layer)
+                o = z.Outline(); o.NewOutline()
+                for xx, yy in ((px_ - 1.1, vy - 1.1), (px_ + 1.1, vy - 1.1), (px_ + 1.1, 128.1 + DY), (px_ - 1.1, 128.1 + DY)): o.Append(mm(xx), mm(yy))
+                b.Add(z)
     for num, net, xpad, front, x in pts:
         fp = pcbnew.FOOTPRINT(b)
         fp.SetReference("TP" + num); fp.SetPosition(pcbnew.VECTOR2I(x, mm(TP_Y)))

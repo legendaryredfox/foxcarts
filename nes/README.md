@@ -7,7 +7,7 @@ Estado (2026-11-21): **layout roteado em rascunho** (DRC 0 violações, 0 ligaç
 - `docs/contorno.md`: contorno proposto (D25), a confirmar num cartucho real.
 - `docs/esquema.md`: como o esquemático NES deriva do Famicom e o que é novo.
 - `docs/bom.md`, `docs/montagem.md`, `docs/teste.md`: rascunhos; `fab/`: gerbers, BOM e `PEDIDO.md` (não enviado).
-- `hardware-v1.0/foxcart.kicad_pcb`: layout (reconstruir com `sh tools/build_nes.sh`; roteamento novo: ver D27).
+- `hardware-v1.0/foxcart.kicad_pcb`: layout (reconstruir com `sh tools/build_board.sh nes`; roteamento novo: ver D27).
 - `hardware-v1.0/foxcart.kicad_sch`: esquemático (ERC 0 violações; `python3 -I tools/check_netlist.py --board nes` OK).
 
 O esquemático é **gerado** por `tools/gen_nes.py` a partir do esquemático do Famicom e do `pinmap.md` (não editar o `.kicad_sch` à mão sem atualizar o script, ou a próxima geração apaga a edição).

@@ -15,6 +15,6 @@ if [ "$BOARD" = famicom ]; then
 fi
 $PY tools/finish_nes.py        # zonas, GND dos fingers, vias de costura, serigrafia
 if [ "$BOARD" = nes ]; then
-  $PY tools/route_astar.py $PCB /GND 82.125 126.2 F C3 2 0.3
+  $PY tools/route_astar.py $PCB /GND 82.125 125.0 F C3 2 0.3 || echo "A* do GND do finger sem caminho (conferir o DRC)"
 fi
 kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format report -o /tmp/${BOARD}_drc.rpt $PCB | tail -3

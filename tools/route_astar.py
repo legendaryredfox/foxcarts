@@ -101,7 +101,7 @@ def main():
             outline.append((a.x / 1e6, a.y / 1e6, e.x / 1e6, e.y / 1e6))
     edge = np.zeros((W, H), bool)
     for xa, ya, xb, yb in outline:
-        stamp_seg(edge, xa, ya, xb, yb, 0.5 + w / 2)
+        stamp_seg(edge, xa, ya, xb, yb, 0.7 + w / 2)
     gx, gy = np.meshgrid(np.arange(W) * R + X0, np.arange(H) * R + Y0, indexing="ij")
     inside = np.zeros((W, H), bool)
     for xa, ya, xb, yb in outline:  # ray casting (+x)
