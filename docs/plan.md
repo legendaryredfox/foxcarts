@@ -83,9 +83,9 @@ Fase 1 → 2 → 3 → 4 → 5 → 6 → encomenda → 7 → 8. A placa do `oscr
 
 ## Tarefa paralela G0 — Gravador Uno (antes da Fase 8)
 
-- [ ] Baixar o TommyPROM em `vendor/` (só leitura); ler hardware e driver SST39SF.
-- [ ] Conferir datasheet (5 V, tempos, comandos) e licença do TommyPROM.
-- [ ] Entregar **as duas formas** (decisão do usuário, 2026-11-18), em `tools/gravador_uno/`: (a) guia de protoboard e de placa perfurada, com mapa de ligações para leigos (modelo: `oscr_minimal/tools/pic/shield_uno/`); (b) shield de Arduino Uno em KiCad, THT, 2 camadas, com soquete DIP-32. Ambos usam a mesma pinagem do TommyPROM.
+- [x] (2026-11-21) Baixar o TommyPROM em `vendor/` (só leitura); ler hardware e driver SST39SF.
+- [ ] Conferir datasheet oficial (5 V, tempos, comandos, pinout DIP-32). Licença do TommyPROM: **não encontrada** (D21).
+- [ ] (a) guia de protoboard escrito em rascunho (`tools/gravador_uno/README.md`); (b) shield KiCad ainda não feito. Entregar **as duas formas** (decisão do usuário, 2026-11-18), em `tools/gravador_uno/`: (a) guia de protoboard e de placa perfurada, com mapa de ligações para leigos (modelo: `oscr_minimal/tools/pic/shield_uno/`); (b) shield de Arduino Uno em KiCad, THT, 2 camadas, com soquete DIP-32. Ambos usam a mesma pinagem do TommyPROM.
 - [ ] Gravar uma ROM de teste e reler; medir o tempo.
 - Não bloqueia as fases 1–7, mas bloqueia a Fase 8 se a placa do `oscr_minimal` não tiver sido encomendada.
 

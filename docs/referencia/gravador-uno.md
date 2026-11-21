@@ -1,6 +1,6 @@
 # Gravador de flash com Arduino Uno (SST39SF040)
 
-Estado: **plano**, nada montado nem testado (2026-11-18). Serve para gravar a flash do cartucho enquanto o usuário não tem a placa `oscr_minimal/boards/famicom` nem um TL866/T48.
+Estado: **plano com verificação parcial**, nada montado nem testado (2026-11-18; atualizado em 2026-11-21). Serve para gravar a flash do cartucho enquanto o usuário não tem a placa `oscr_minimal/boards/famicom` nem um TL866/T48.
 
 ## Por que é possível
 
@@ -21,3 +21,11 @@ Estado: **plano**, nada montado nem testado (2026-11-18). Serve para gravar a fl
 1. **TommyPROM em Uno** (esta nota).
 2. **Gravar pelo cartucho no slot do `oscr_minimal/boards/famicom`** quando o usuário encomendar a placa (aproveita `WRITE_ROM`, mas o gravador nunca rodou em hardware).
 3. Arduino Mega com shield genérico do `oscr_minimal` (modo "programador de flash genérico", sistema 7, só adaptador de flash do SNES/PLCC32): não serve diretamente para DIP-32 da SST39SF040; só por adaptador.
+
+## Verificação feita em 2026-11-21 (G0, itens 1 e 3)
+
+- TommyPROM clonado em `vendor/TommyPROM` (de `github.com/TomNisbet/TommyPROM`, commit `37189532`, 2025-10-29; `vendor/` é ignorado pelo git).
+- O driver `PromDeviceSST39SF` usa as sequências do datasheet já registradas em `flash-sst39sf040.md` (`5555:AA`, `2AAA:55`, `5555:A0`, dado; apagamento de setor de 4 KB com `30` e espera de 28 ms), e a doc dele diz que o 040, o 020 e o 010 usam o mesmo código. Ele também diz que a SST39SF é **5 V única**: nenhum 12 V é necessário (o aviso do plano sobre VPP era de outra família de chips). Mesmo assim, a fonte de 13 V continua fora deste circuito.
+- Pinagem Uno → flash e 595 extraída do código: `tools/gravador_uno/README.md`.
+- **Licença: não confirmada.** O clone não contém arquivo de licença (a lista de exclusões do Jekyll em `docs/_config.yml` cita `LICENSE`, mas o arquivo não existe no repositório). Sem licença, não redistribuímos o código: o guia manda baixar do repositório oficial. Registrado em `docs/decisoes.md` (D21).
+- Ainda pendente: datasheet oficial (pinout DIP-32 e tempos), gravação e leitura reais, tempo medido, e o shield KiCad.

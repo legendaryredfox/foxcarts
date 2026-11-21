@@ -19,6 +19,8 @@ Atualizado: 2026-11-18.
 
 - **Fase 6 (preparação, 2026-11-21)**: recortes do contorno mantidos (D19; houve uma remoção e uma restauração, a placa voltou ao estado do commit `1efe989`). DRC 0/0, ERC 0, `check_netlist.py` OK. Gerbers, drill, zip (`famicom/fab/`), `bom-v1.0.csv`; `PEDIDO.md` (D20: verde, HASL, sem chanfro pago), `famicom/docs/bom.md`, `montagem.md`, `teste.md` (rascunhos). Descrição do repositório e título do README não limitam o projeto a NES/Famicom. **Nada enviado à JLCPCB.** Falta: revisão visual do usuário (⏸ fase 5), abrir o zip num visualizador independente, preços/fornecedores da BOM, medir espessura da PCB e pinos 31/45/46 num cartucho real, aprovar a fase 6.
 
+- **G0 (gravador Uno), 2026-11-21**: TommyPROM clonado em `vendor/` (sem licença no clone, D21: não redistribuir), mapa de ligações Uno → 2× 74HC595 → DIP-32 extraído do código, guia de protoboard em `tools/gravador_uno/README.md` (rascunho, nada montado). Falta: datasheet oficial da flash (pinout/tempos), shield KiCad, montar e gravar/ler de verdade, medir o tempo.
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.
