@@ -21,7 +21,7 @@ Atualizado: 2026-11-18.
 
 - **Gravador (2026-11-21)**: o usuário decidiu usar o `oscr_minimal` (D22). G0 (gravador Uno) segue no escopo com prioridade baixa; guia de protoboard em rascunho em `tools/gravador_uno/`, shield KiCad não feito. TommyPROM clonado em `vendor/` (uso autorizado, D21). Fase 8 depende de o usuário encomendar `oscr_minimal/boards/famicom` (v1.1, revisar layout antes). Roteiro de bancada: `oscr_minimal/docs/referencia/teste-de-bancada.md`.
 
-- **Fase 9, NES (2026-11-21)**: aberta pelo usuário. `nes/docs/pinmap.md` (72 pinos; n, o e c concordam; rascunho aguardando aprovação). **Decisão pendente do usuário: CIC (D-N1)**. Clones novos em `vendor/`: `nes-cnrom`, `Cartridge-NES`. Próximo: footprint 72 pinos (passo 2,50 mm, D-N2), esquema NES reaproveitando a lógica do Famicom, medidas (D-N3).
+- **Fase 9, NES (2026-11-21)**: aberta pelo usuário. `nes/docs/pinmap.md` (72 pinos; n, o e c concordam; rascunho aguardando aprovação). CIC decidido (D-N1): soquete DIP-16 para CIC original **e** footprint de clone em MCU, só um montado por vez. Pendente: tipo do slot do "Turbo Game CCE" (D-N4). Clones novos em `vendor/`: `nes-cnrom`, `Cartridge-NES`. Próximo: footprint 72 pinos (passo 2,50 mm, D-N2), esquema NES reaproveitando a lógica do Famicom, medidas (D-N3).
 
 ## Como retomar
 
