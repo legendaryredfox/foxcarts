@@ -9,7 +9,7 @@ Arquivos: `gerbers-v1.0/` e `foxcart-v1.0-gerbers.zip` (gerbers + `foxcart.drl`;
 | Camadas | 2 |
 | Dimensões | **100,0 × 78,1 mm** (D25; dentro do limite de 100 × 100 mm do pedido mais barato) |
 | Quantidade | 5 |
-| Espessura | **1,2 mm** (nesdev, medida com paquímetro, ±0,05 mm; D28; conferir com paquímetro se tiver um cartucho) |
+| Espessura | **1,2 mm** (nesdev, medida com paquímetro, ±0,05 mm; D28). Repros do usuário medem ≈1,5 mm; **decisão do usuário: manter 1,2 mm** |
 | Acabamento | HASL sem chumbo (D20) |
 | Máscara | Verde (D20) |
 | Chanfro / dedos dourados | Mesma situação do Famicom: ver `famicom/fab/PEDIDO.md`, avisos 1 e 2 (a build guide do `nes-cnrom` usa ENIG + chanfro de 45°; com HASL não confirmado) |
