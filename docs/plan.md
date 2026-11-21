@@ -67,7 +67,7 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 
 ## Fase 9 — NES (v2) e mappers extras
 
-- [x] (2026-11-21) `nes/docs/pinmap.md` (rascunho, 3 fontes, aguarda aprovação ⏸) e clones em `vendor/`. Falta: D-N1 (CIC), medidas, footprints, esquema, layout.
+- [x] (2026-11-21) `nes/docs/pinmap.md` (rascunho, 3 fontes, aguarda aprovação ⏸) e clones em `vendor/`. D-N1 decidido; footprint `NES_Edge_72` e esquemático feitos (2026-11-21, ERC 0). Falta: contorno, layout, BOM/montagem/teste.
 - [ ] `nes/` com o mesmo fluxo (72 pinos, PCB maior; medidas a pesquisar em `NES-EWROM-01` do repositório de referência).
 - [ ] Mappers extras (0/2/3/7): o que o `oscr_minimal` não grava vira tarefa de código no repositório dele.
 

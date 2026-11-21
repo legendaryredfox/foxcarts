@@ -23,6 +23,8 @@ Atualizado: 2026-11-18.
 
 - **Fase 9, NES (2026-11-21)**: aberta pelo usuário. `nes/docs/pinmap.md` (72 pinos; n, o e c concordam; rascunho aguardando aprovação). CIC decidido (D-N1): soquete DIP-16 para CIC original **e** footprint de clone em MCU, só um montado por vez. Console de teste: "Turbo Game CCE" com slots de 60 e 72 pinos (D-N4). Clones novos em `vendor/`: `nes-cnrom`, `Cartridge-NES`. Próximo: footprint 72 pinos (passo 2,50 mm, D-N2), esquema NES reaproveitando a lógica do Famicom, medidas (D-N3).
 
+- **NES, esquemático e footprint (2026-11-21)**: `nes/hardware-v1.0/foxcart.kicad_sch` (gerado por `tools/gen_nes.py`), footprint `NES_Edge_72`, símbolos do CIC e do ATtiny; ERC 0; `check_netlist.py --board nes` OK. Falta: aprovação do `nes/docs/pinmap.md` e `cic.md`, contorno do NES, PCB (layout), BOM/montagem/teste. Ver `nes/README.md`.
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.

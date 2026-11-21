@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "foxcarts")(type "KiCad")(uri "${KIPRJMOD}/../../_lib/foxcarts.kicad_sym")(options "")(descr ""))
+)
