@@ -35,7 +35,7 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 
 - [ ] Criar em `_lib/` o footprint dos edge fingers (60 pads, medidas do repositório de referência, atribuição TAPR OHL).
 - [ ] Footprints: DIP-32 (soquete), DIP-28, DIP-14/16/20, capacitores, jumpers.
-- [ ] Contorno da PCB: 90 mm largura, aba de 78,4 × 10,7 mm; sem recortes internos (D19).
+- [ ] Contorno da PCB: 90 mm largura, aba de 78,4 × 10,7 mm; furos/recortes conforme referência (mantidos, D19).
 - **Saída:** `_lib/` revisado.
 
 ## Fase 4 — Esquemático (KiCad) (2–3 dias)

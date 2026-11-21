@@ -23,8 +23,8 @@ Arquivos: `gerbers-v1.0/` (gerbers + `foxcart.drl`) e `foxcart-v1.0-gerbers.zip`
 1. **Chanfro + HASL.** O chanfro de borda da JLCPCB costuma ser oferecido junto com o acabamento em ouro (ENIG); **não confirmado**. Com HASL sem chumbo (decisão atual, CLAUDE.md seção 1) ele pode não estar disponível. Opções: (a) pedir HASL sem chanfro e chanfrar a borda com lixa fina em casa (a placa de 1,2 mm entra no slot sem o chanfro, mas o encaixe é mais duro); (b) trocar para ENIG e pagar o acréscimo. **Decisão do usuário.** Confirmar na tela de pedido atual; as opções mudam.
 2. **Desgaste.** HASL sem chumbo desgasta rápido em contatos inseridos muitas vezes. Para uso frequente, ENIG é melhor.
 3. **Espessura.** 1,2 mm vem das placas medidas (nesdev, `Gumball2415/NES-Famicom-Cartridge-Dimensions`); não há medida em cartucho real do usuário. Conferir antes de pedir.
-4. **Recortes do contorno:** removidos (D19); o usuário confirmou num cartucho real que a carcaça não os usa. O contorno é um retângulo mais a aba dos contatos.
-5. **Visualizador independente.** Não havia `gerbv` na máquina e a instalação de um visualizador foi negada pelo ambiente; só conferi o `Edge_Cuts` em texto (8 segmentos, polígono fechado). Antes de enviar, abrir o zip no visualizador de gerbers da própria JLCPCB (ou `gerbv`/KiCad Gerber Viewer) e conferir: contorno fechado (retângulo + aba, sem recortes), abertura de máscara sobre os 60 fingers e nada de cobre sob eles além dos pads. **PENDENTE.**
+4. **Recortes do contorno** (entalhes laterais e rasgo interno): mantidos, ver D19. O usuário corrigiu uma remoção anterior; a carcaça usa esses pontos.
+5. **Visualizador independente.** Não havia `gerbv` na máquina e a instalação de um visualizador foi negada pelo ambiente; só conferi o `Edge_Cuts` em texto (contorno fechado, 20 segmentos). Antes de enviar, abrir o zip no visualizador de gerbers da própria JLCPCB (ou `gerbv`/KiCad Gerber Viewer) e conferir: contorno com os 3 recortes, abertura de máscara sobre os 60 fingers e nada de cobre sob eles além dos pads. **PENDENTE.**
 
 ## Conferido nos arquivos gerados
 
