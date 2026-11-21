@@ -9,23 +9,23 @@ Base: `megadrive/docs/spec.md`, `CLAUDE.md` seção 9 (fases e ⏸) e o método 
 ## Fase M0 — Preparação
 
 - [ ] Pasta `megadrive/` (`docs/`, `hardware-v1.0/`, `fab/`), `README.md` curto.
-- [ ] Responder Q-MD1, Q-MD3, Q-MD4 e Q-MD5 (spec seção 8); registrar em `docs/decisoes.md`.
+- [x] Q-MD1 a Q-MD5 respondidas (2026-11-21, D31); medidas e pinmap em rascunho (`medidas.md`, `pinmap.md`).
 - [ ] Clonar em `vendor/` só leitura: `soniccd123/OpenDrive-Genesis`, `soniccd123/Genesis-FeRAM-Cart`, Open-ED (Krikzz). **Conferir a licença antes de usar qualquer coisa**; só estudo.
 
 ## Fase M1 — Referência ⏸
 
-- [ ] Pinagem do conector de 64 pinos de **três fontes**, cruzadas: `oscr_minimal/boards/16_bits/docs/pinmap.md`, `md_rewriter/Hardware` (netlist EasyEDA) e fonte pública (ex. Plutiedev, SegaRetro, esquema de cartucho aberto). Gerar `megadrive/docs/pinmap.md` e listar divergências em `docs/decisoes.md`.
+- [x] (rascunho, aguarda ⏸) Pinagem do conector de 64 pinos de **três fontes**, cruzadas: `oscr_minimal/boards/16_bits/docs/pinmap.md`, `md_rewriter/Hardware` (netlist EasyEDA) e fonte pública (ex. Plutiedev, SegaRetro, esquema de cartucho aberto). Gerar `megadrive/docs/pinmap.md` e listar divergências em `docs/decisoes.md`.
 - [ ] Confirmar o significado de `/CE0`, `/CAS0`, `/CAS2`, `/TIME`, `/ASEL`, `/LWR`, `/UWR`, `/OE`, `/AS`, `/CART`, `/VRES`, `/DTACK`.
 - [ ] Mapa de memória: ROM `$000000`–`$3FFFFF`, janela de SRAM e registrador `$A130F1`, SSF2 (`$A130F3`–`$A130FF`), região do Paprium.
 - [ ] Tempo de acesso de ROM do 68000 do MD e margem de uma SST39SF040-70 (e do 74HC/74HCT).
 - [ ] Como o `md_rewriter` e o `oscr_minimal` endereçam e gravam: palavras, `/UWR` e `/LWR`, ID, comandos `5555h`/`2AAAh` em pares de 8 bits. Escrever `docs/referencia/megadrive-gravacao.md`.
-- [ ] Medidas do cartucho e da carcaça (usuário mede; espessura, largura, recortes, passo). Pesquisar fonte primária; **não herdar 1,2 mm**.
+- [x] (fontes abertas) Espessura 1,6 mm, passo 2,54 mm, contorno ≈ 83,5 mm, dedos 2,0 × 6,5 ou 1,52 × 6,0 mm; falta a altura da carcaça e o dedo exato (`medidas.md`). Conferir com cartucho real é opcional.
 - **Saída:** pinmap aprovado, contrato com os gravadores fechado.
 
 ## Fase M2 — Esquemático conceitual ⏸ (MD-2)
 
 - [ ] Blocos: conector, 4× SST39SF040 em soquete (2 pares), decodificação do par (74HC139 ou lógica mínima), `/CART` ao GND, desacoplamento.
-- [ ] Variante com save: SRAM 62256, `$A130F1`, `/CAS2`; bateria só com a aprovação do usuário (Q-MD3).
+- [ ] Variante com save: FRAM FM1808B-SG (SOIC-28), `$A130F1`, `/CAS2`; footprint também aceita SRAM SOP-28 e CR2032 DNP (D31).
 - [ ] BOM THT com disponibilidade e duas fontes por linha.
 - **Saída:** blocos e BOM aprovados.
 
@@ -75,6 +75,6 @@ M0 (respostas) → M1 (pinmap, medidas) → M2 → M3 → M4 → M5 → M6 → e
 
 ## Pendências do usuário (para destravar M1)
 
-- Q-MD1 a Q-MD5 (spec seção 8).
-- Um cartucho Mega Drive original ou repro para medir (espessura, largura, passo dos contatos) e a carcaça.
+- Aprovar `megadrive/docs/pinmap.md` (⏸).
+- Opcional: medir um cartucho Mega Drive (dedos, altura da carcaça) para fechar as divergências de `medidas.md`.
 - Confirmar que a unidade do `md_rewriter` está disponível para o teste e quem altera o firmware dele.

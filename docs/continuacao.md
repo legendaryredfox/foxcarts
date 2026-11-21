@@ -36,7 +36,7 @@ Atualizado: 2026-11-18.
 
 ## Pendências do usuário
 
-- Mega Drive (D30): responder Q-MD1 a Q-MD5 em `megadrive/docs/spec.md` seção 8 e medir um cartucho Mega Drive (espessura, largura, passo).
+- Mega Drive (D30, D31): aprovar `megadrive/docs/pinmap.md` (⏸); opcional: medir um cartucho Mega Drive (dedos, altura da carcaça).
 
 - Medir com paquímetro a espessura da PCB de um cartucho Famicom real (confirmar 1,2 mm).
 - Medir o passo do slot de 72 pinos do Turbo Game (distância entre contatos extremos da mesma fileira ÷ 35: 2,50 ou 2,54 mm) e a espessura da repro nos fingers (D29, `docs/referencia/conectores-clones.md`).
