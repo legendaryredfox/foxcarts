@@ -46,16 +46,25 @@ CFG = {
             "U1": (104, 108, 0), "U2": (135, 122, 90),
             "U3": (86.5, 93, 90), "U4": (112.9, 93, 90), "U5": (134.2, 93, 90), "U6": (152.9, 93, 90),
             "JP1": (108, 98.5, 0), "JP2": (115, 98.5, 0),
-            "C1": (96.5, 106, 0), "C2": (139.5, 102.6, 0), "C3": (99, 97.8, 0), "C4": (123, 97.8, 0),
+            "C1": (90.0, 112.0, 90), "C2": (139.5, 102.6, 0), "C3": (99, 97.8, 0), "C4": (123, 97.8, 0),
             "C5": (143, 97.8, 0), "C6": (161, 97.8, 0)},
         keepout_b=131.5, keepout_f=131.5, keepout_x=(82, 172), keepout_ymax=138,
         strip_x=(80, 174), strip_ymax=139,
-        solid=[], gnd_link=None,
+        solid=[("U1", "16"), ("U2", "14")], gnd_link=None, gnd_dx=1.0, ref_above=["C2"],
         silk=[("foxcarts Famicom v1.1  2026-11-21", 84.5, 82.5, 0, "F", 0.9), ("github.com/legendaryredfox/foxcarts", 126.0, 82.5, 0, "F", 0.9),
               ("ETIQUETA 1-30", 85.2, 125.5, 90, "F", 0.9),
               ("Hardware CC BY-NC-SA 4.0 | Software PolyForm Noncommercial 1.0.0", 169.5, 82.0, 0, "B", 0.8),
               ("Base: OSCR | medidas: NES-Famicom-Cartridge-Dimensions (TAPR OHL) | ref.: famicart (MIT)", 169.5, 83.6, 0, "B", 0.8),
-              ("TRASEIRO 31-60", 85.2, 110.0, 90, "B", 0.9), ("Flash: PLCC-32 (soquete)", 84.5, 85.0, 0, "F", 0.8)],
+              ("TRASEIRO 31-60", 85.2, 110.0, 90, "B", 0.9)],
         ref_j1=(127, 130.0 - 1.0),
     ),
 }[BOARD]
+
+def single_pad_nets(b):
+    """Redes que so tem o pad do finger (nada para ligar): nao recebem stub nem ponto de saida."""
+    cnt = {}
+    for fp in b.GetFootprints():
+        for pad in fp.Pads():
+            n = pad.GetNetname()
+            cnt[n] = cnt.get(n, 0) + 1
+    return {n for n, c in cnt.items() if c < 2}

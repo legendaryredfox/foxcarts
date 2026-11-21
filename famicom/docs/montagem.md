@@ -1,4 +1,4 @@
-# Montagem, foxcarts Famicom v1.0
+# Montagem, foxcarts Famicom v1.1
 
 Rascunho (fase 7). Nada disto foi executado: a placa ainda não foi fabricada. Ferramentas: ferro com ponta fina, solda 60/40 ou sem chumbo, fluxo, alicate de corte, multímetro.
 
@@ -11,7 +11,7 @@ Rascunho (fase 7). Nada disto foi executado: a placa ainda não foi fabricada. F
 ## Ordem de solda
 
 1. **Capacitores C1–C6** (100 nF, sem polaridade). Corte as sobras pelo lado de baixo.
-2. **Soquetes**, do menor para o maior: U5, U6 (DIP-14), U4 (DIP-16), U3 (DIP-20), U2 (DIP-28), U1 (DIP-32). Respeite a marca do pino 1 (chanfro do soquete no desenho da serigrafia). Solde dois pinos opostos, confira o assentamento, depois o resto.
+2. **Soquetes**, do menor para o maior: U5, U6 (DIP-14), U4 (DIP-16), U3 (DIP-20), U2 (DIP-28), U1 (soquete PLCC-32 de furo passante; o chip PLCC SST39SF040-70-4C-NHE entra no soquete, com o chanfro do canto alinhado ao pino 1; use extrator de PLCC). Respeite a marca do pino 1 (chanfro do soquete no desenho da serigrafia). Solde dois pinos opostos, confira o assentamento, depois o resto.
 3. **Jumpers de solda**, ver abaixo.
 4. **Limpe** o fluxo com álcool isopropílico.
 5. Faça os **testes sem energia** (`docs/teste.md`, parte 1). **Só então** coloque os CIs nos soquetes, com o pino 1 alinhado.

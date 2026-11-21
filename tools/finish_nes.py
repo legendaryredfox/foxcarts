@@ -85,6 +85,91 @@ def stitch(b):
                     print("tira solta removida:", lay, i, round(x1, 1), round(y1, 1), round(x2 - x1, 1), round(y2 - y1, 1))
     print("vias de costura:", added)
 
+def connect_islands(b):
+    """Une os pedacos de GND em um so grupo (via/pad furado liga a face F e a B): pares de pedacos sem pad nem ligacao ao grupo principal ganham uma via de ponte."""
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    gnd = b.FindNet("/GND")
+    frags = []
+    for z in b.Zones():
+        if z.GetIsRuleArea() or z.GetNetname() != "/GND":
+            continue
+        for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+            if z.IsOnLayer(lay):
+                polys = z.GetFilledPolysList(lay)
+                for i in range(polys.OutlineCount()):
+                    frags.append((lay, i, polys))
+    par = list(range(len(frags)))
+    def find(a):
+        while par[a] != a:
+            par[a] = par[par[a]]; a = par[a]
+        return a
+    def at(lay, pos):
+        for k, (l, i, pl) in enumerate(frags):
+            if l == lay and pl.Contains(pos, i):
+                return k
+        return None
+    def link(pos):
+        a, c = at(pcbnew.F_Cu, pos), at(pcbnew.B_Cu, pos)
+        if a is not None and c is not None:
+            par[find(a)] = find(c)
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T and t.GetNetname() == "/GND":
+            link(t.GetPosition())
+    for f in b.GetFootprints():
+        for p_ in f.Pads():
+            if p_.GetNetname() == "/GND" and p_.GetDrillSize().x > 0:
+                link(p_.GetPosition())
+    pads = [(p.GetPosition().x, p.GetPosition().y) for f in b.GetFootprints() for p in f.Pads() if p.GetDrillSize().x > 0]
+    vias = lambda: [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
+    near = lambda a, c, d: (a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2 < (mm(d)) ** 2
+    main = find(max(range(len(frags)), key=lambda k: frags[k][2].Outline(frags[k][1]).BBox().GetWidth() * frags[k][2].Outline(frags[k][1]).BBox().GetHeight()))
+    added = 0
+    for _ in range(40):
+        roots = {find(k) for k in range(len(frags))}
+        if roots == {find(main)}:
+            break
+        progress = False
+        for k, (lay, i, pl) in enumerate(frags):
+            if find(k) == find(main):
+                continue
+            other = pcbnew.B_Cu if lay == pcbnew.F_Cu else pcbnew.F_Cu
+            bb = pl.Outline(i).BBox()
+            x1, y1 = bb.GetX() / 1e6, bb.GetY() / 1e6
+            x2, y2 = x1 + bb.GetWidth() / 1e6, y1 + bb.GetHeight() / 1e6
+            done = False
+            for rr, dp, dv in ((0.45, 1.4, 1.0), (0.35, 1.1, 0.8), (0.3, 0.9, 0.7)):
+                yy = y1
+                while yy <= y2 and not done:
+                    xx = x1
+                    while xx <= x2 and not done:
+                        pt = pcbnew.VECTOR2I(mm(xx), mm(yy))
+                        if pl.Contains(pt, i):
+                            m = at(other, pt)
+                            ok = m is not None and find(m) == find(main)
+                            ring = all(pl.Contains(pcbnew.VECTOR2I(mm(xx + dx), mm(yy + dy)), i) and at(other, pcbnew.VECTOR2I(mm(xx + dx), mm(yy + dy))) == m
+                                       for dx, dy in ((0, 0), (rr, 0), (-rr, 0), (0, rr), (0, -rr))) if ok else False
+                            xy = (mm(xx), mm(yy))
+                            if ring and not any(near(xy, q, dp) for q in pads) and not any(
+                                    near(xy, (o.GetPosition().x, o.GetPosition().y), dv) for o in vias()):
+                                v = pcbnew.PCB_VIA(b)
+                                v.SetPosition(pt); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
+                                v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(gnd)
+                                b.Add(v); added += 1; done = True
+                                par[find(k)] = find(m)
+                        xx += 0.25
+                    yy += 0.25
+                if done:
+                    progress = True
+                    break
+        if not progress:
+            break
+    left = len({find(k) for k in range(len(frags))}) - 1
+    print("pontes de GND:", added, "| grupos de GND fora do principal:", left)
+    for k, (lay, i, pl) in enumerate(frags):
+        if find(k) != find(main):
+            bb = pl.Outline(i).BBox()
+            print("  pedaco fora do grupo principal:", "F" if lay == pcbnew.F_Cu else "B", round(bb.GetX() / 1e6, 1), round(bb.GetY() / 1e6, 1), round(bb.GetWidth() / 1e6, 1), round(bb.GetHeight() / 1e6, 1))
+
 def drop_dangling_vias(b):
     """Remove vias de sinal ligadas a trilhas em uma so face (nao ligam nada)."""
     near = lambda a, c, d: abs(a.x - c.x) < mm(d) and abs(a.y - c.y) < mm(d)
@@ -134,7 +219,7 @@ def silk(b):
             r.SetPosition(pcbnew.VECTOR2I(mm(x0 + 1.27 * (n // 2 - 1)), mm(y0 - (7.62 if n <= 20 else 15.24) / 2)))
             r.SetTextAngleDegrees(0)
         elif ref.startswith("C"):
-            r.SetPosition(pcbnew.VECTOR2I(mm(x0 + 2.5), mm(y0 + 2.5))); r.SetTextAngleDegrees(0)
+            r.SetPosition(pcbnew.VECTOR2I(mm(x0 + 2.5), mm(y0 + (-2.5 if ref in CFG.get("ref_above", []) else 2.5)))); r.SetTextAngleDegrees(0)
         elif ref.startswith("JP"):
             r.SetPosition(pcbnew.VECTOR2I(mm(x0 + 0.65), mm(y0 - 2.0))); r.SetTextAngleDegrees(0)
         elif ref == "J1":
@@ -161,7 +246,8 @@ def main():
         x = pad.GetPosition().x
         front = pad.IsOnLayer(pcbnew.F_Cu)
         layer = pcbnew.F_Cu if front else pcbnew.B_Cu
-        px = x + mm(0.625 if front else -0.625)  # mesmo deslocamento dos stubs de sinal (route_nes.py)
+        gdx = CFG.get("gnd_dx", 0.625)
+        px = x + mm(gdx if front else -gdx)  # deslocamento do stub de GND (sinais usam 0,625 em route_nes.py)
         for (x1, y1, x2, y2) in ((x, 129.0 + DY, x, 128.7 + DY), (x, 128.7 + DY, px, 127.6 + DY), (px, 127.6 + DY, px, 126.2 + DY)):
             t = pcbnew.PCB_TRACK(b)
             t.SetStart(pcbnew.VECTOR2I(int(x1) if x1 > 1e5 else mm(x1), mm(y1))); t.SetEnd(pcbnew.VECTOR2I(int(x2) if x2 > 1e5 else mm(x2), mm(y2)))
@@ -171,6 +257,7 @@ def main():
         v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(gnd); b.Add(v)
     drop_dangling_vias(b)
     stitch(b)
+    connect_islands(b)
     silk(b)
     b.Save(PCB)
     print("ok")

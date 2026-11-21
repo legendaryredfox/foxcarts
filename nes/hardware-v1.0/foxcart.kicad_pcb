@@ -6123,7 +6123,7 @@
 	(gr_text "foxcarts NES v1.0  2026-11-21"
 		(at 128 64.9 0)
 		(layer "F.SilkS")
-		(uuid "d77fb4d1-7ac9-4010-abc6-8d1e274ee648")
+		(uuid "5c7844e6-193e-4f88-8fcc-2bb54d71f711")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -6135,7 +6135,7 @@
 	(gr_text "github.com/legendaryredfox/foxcarts"
 		(at 128 66.5 0)
 		(layer "F.SilkS")
-		(uuid "17ff079e-d5f7-4c81-a8d0-c1b1a9673f96")
+		(uuid "b1897e61-7087-4901-ac31-c7a2a83bf1ec")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -6147,7 +6147,7 @@
 	(gr_text "Hardware CC BY-NC-SA 4.0 | Software PolyForm Noncommercial 1.0.0"
 		(at 132 73 0)
 		(layer "F.SilkS")
-		(uuid "599663a6-1730-43da-840d-3c283e2ddcaf")
+		(uuid "ddc7a86d-061a-4ded-b9da-7d9cbc927b59")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -6159,7 +6159,7 @@
 	(gr_text "Base: OSCR | medidas: NES-EWROM-01 (TAPR OHL)"
 		(at 132 74.5 0)
 		(layer "F.SilkS")
-		(uuid "f9384f1f-5fa4-47d6-af10-8df4dd11d52b")
+		(uuid "404f7815-5140-4bfc-87db-38ee21af9eb0")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -6171,7 +6171,7 @@
 	(gr_text "CIC: so U7 OU U8"
 		(at 157 69 0)
 		(layer "F.SilkS")
-		(uuid "b7b5a6c5-a25f-43aa-b71c-a0113433924d")
+		(uuid "01b004fa-d73c-452e-80ac-a3f02cf255b9")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -6183,7 +6183,7 @@
 	(gr_text "ETIQUETA 1-36"
 		(at 79.8 124 90)
 		(layer "F.SilkS")
-		(uuid "7004a7e4-040a-41c5-8391-b2f0dee7fdeb")
+		(uuid "2f8675c9-d613-4fd5-9713-ee705f288901")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -6195,7 +6195,7 @@
 	(gr_text "TRASEIRO 37-72"
 		(at 79.8 112 90)
 		(layer "B.SilkS")
-		(uuid "7842c85c-2034-4623-8792-24661140cf69")
+		(uuid "667576e3-aac6-4147-886c-92cf8c4db63f")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -7253,6 +7253,14 @@
 		(uuid "e16401ad-e0d5-43c0-b313-e84bf9226839")
 	)
 	(segment
+		(start 171.25 129)
+		(end 171.25 128.699999)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "/GND")
+		(uuid "02bb0f26-19d5-482f-9005-3b007c116b29")
+	)
+	(segment
 		(start 90.35 114.65)
 		(end 90.35 111.45)
 		(width 0.3)
@@ -7363,6 +7371,14 @@
 		(layer "F.Cu")
 		(net "/GND")
 		(uuid "500ef866-ba64-4d2a-8eed-209ed0c5b5bd")
+	)
+	(segment
+		(start 171.25 128.699999)
+		(end 171.875 127.6)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "/GND")
+		(uuid "50fbcdca-7cf5-4571-bf16-c4ad45243d74")
 	)
 	(segment
 		(start 171.875 127.6)
@@ -7564,6 +7580,14 @@
 		(net "/GND")
 		(uuid "f2b5bfd0-3cfe-47bf-b5ef-50f79f1c9a69")
 	)
+	(segment
+		(start 171.875 127.6)
+		(end 171.875 126.2)
+		(width 0.4)
+		(layer "F.Cu")
+		(net "/GND")
+		(uuid "f36f2397-1714-4fe3-bb30-9c4667c959e6")
+	)
 	(via
 		(at 86.15 125.95)
 		(size 0.6)
@@ -7589,12 +7613,12 @@
 		(uuid "126b252b-0f62-4add-9bb3-b63c102e8259")
 	)
 	(via
-		(at 171.875 126.2)
+		(at 82.555908 87.450789)
 		(size 0.6)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "/GND")
-		(uuid "45eb99a9-1428-4b81-a06a-9f9f9bb16546")
+		(uuid "508acb11-22d8-4ba9-9176-9a8db3a14fe8")
 	)
 	(via
 		(at 88.5723 89.848208)
@@ -7619,14 +7643,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "/GND")
 		(uuid "5baa48c0-36a0-45a7-b68a-26eafc727b3e")
-	)
-	(via
-		(at 82.125 126.2)
-		(size 0.6)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "/GND")
-		(uuid "5c1e217c-d6b4-4950-8a66-8e4816bc626b")
 	)
 	(via
 		(at 118.723711 84.1967)
@@ -7667,6 +7683,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "/GND")
 		(uuid "c8d7409e-84a0-42a9-b912-751db3af6e59")
+	)
+	(via
+		(at 79.5005 105.07394)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "/GND")
+		(uuid "cc3f10c5-5374-4b67-9676-5c475e210ba1")
 	)
 	(via
 		(at 147.965335 79.4588)
@@ -7843,6 +7867,22 @@
 		(layer "B.Cu")
 		(net "/GND")
 		(uuid "41920b8b-1cf5-4afd-8fee-268fb6b1bb63")
+	)
+	(segment
+		(start 82.75 128.699999)
+		(end 82.125 127.6)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "/GND")
+		(uuid "456c9cfa-ee2a-4d5d-99b7-d4581f5fb342")
+	)
+	(segment
+		(start 82.125 127.6)
+		(end 82.125 126.2)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "/GND")
+		(uuid "4b761cfe-9f52-438f-8277-19f356df853c")
 	)
 	(segment
 		(start 146.74 89.14)
@@ -8035,6 +8075,14 @@
 		(layer "B.Cu")
 		(net "/GND")
 		(uuid "cfb2dd43-bf38-4837-b25a-6f871d53f6a1")
+	)
+	(segment
+		(start 82.75 129)
+		(end 82.75 128.699999)
+		(width 0.4)
+		(layer "B.Cu")
+		(net "/GND")
+		(uuid "db305d40-95bc-4888-836c-cbd815462f57")
 	)
 	(segment
 		(start 140 90.4)

@@ -12,7 +12,7 @@ import pcbnew
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from boards import CFG, PCB, ROOT, FLASH_FP  # noqa: E402
+from boards import CFG, PCB, ROOT, FLASH_FP, single_pad_nets  # noqa: E402
 mm = pcbnew.FromMM
 V = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y))
 
@@ -21,14 +21,20 @@ OUTLINE = CFG["outline"]
 DY = CFG["dy"]
 PLACE = CFG["place"]
 
+DESCRIPTION = "Silicon Storage Technology (SSF) 512k x 8 Flash ROM"
+DATASHEET = "http://ww1.microchip.com/downloads/en/DeviceDoc/25022B.pdf"  # igual ao do simbolo SST39SF040
+
 def swap_flash(b):
     """D33: troca a flash U1 (DIP-32) pelo soquete PLCC-32 THT. Os numeros dos pinos sao os mesmos; copia redes, caminho do simbolo e campos."""
     old = {f.GetReference(): f for f in b.GetFootprints()}["U1"]
     if str(old.GetFPID().GetLibItemName()) == FLASH_FP:
+        old.GetField("Datasheet").SetText(DATASHEET); old.GetField("Description").SetText(DESCRIPTION)
         return
     new = pcbnew.FootprintLoad(os.path.join(ROOT, "_lib", "foxcarts.pretty"), FLASH_FP)
     new.SetFPID(pcbnew.LIB_ID("foxcarts", FLASH_FP))
+    DS = old.GetFieldText("Datasheet")
     new.SetReference("U1"); new.SetValue(old.GetValue()); new.SetPath(old.GetPath())
+    new.GetField("Datasheet").SetText(DS); new.GetField("Description").SetText(DESCRIPTION)
     new.SetPosition(old.GetPosition())
     nets = {pad.GetNumber(): pad.GetNet() for pad in old.Pads()}
     for pad in new.Pads():
@@ -64,9 +70,10 @@ def main():
         b.RemoveNative(t)
     # stub de saida de cada finger com rede (evita que o roteador faca fan-out com vias na aba)
     j1 = fps["J1"]
+    lone = single_pad_nets(b)
     for pad in j1.Pads():
         net = pad.GetNet()
-        if net is None or net.GetNetname() == "" or net.GetNetname().startswith("unconnected"):
+        if net is None or net.GetNetname() == "" or net.GetNetname().startswith("unconnected") or net.GetNetname() in lone:
             continue
         pos = pad.GetPosition()
         layer = pcbnew.F_Cu if pad.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu

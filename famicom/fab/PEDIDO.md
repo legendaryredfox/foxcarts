@@ -1,8 +1,8 @@
-# Pedido JLCPCB, foxcarts Famicom v1.0
+# Pedido JLCPCB, foxcarts Famicom v1.1 (flash em PLCC-32, D33)
 
 Estado: **preparado em 2026-11-21, NÃO enviado.** Nada vai para a JLCPCB sem o usuário aprovar (fase 6 ⏸, CLAUDE.md seção 0).
 
-Arquivos: `gerbers-v1.0/` (gerbers + `foxcart.drl`) e `foxcart-v1.0-gerbers.zip` (o que se envia; sem `.gbrjob` nem o mapa de furos). Gerados com `kicad-cli` 10.0.8 a partir de `hardware-v1.0/foxcart.kicad_pcb`. Estado do projeto na geração: DRC 0 violações, 0 ligações abertas; ERC 0; `tools/check_netlist.py` OK.
+Arquivos: `gerbers-v1.1/` (gerbers + `foxcart.drl`) e `foxcart-v1.1-gerbers.zip` (o que se envia; sem `.gbrjob` nem o mapa de furos). Gerados com `kicad-cli` 10.0.8 a partir de `hardware-v1.0/foxcart.kicad_pcb`. Estado do projeto na geração: DRC 0 violações, 0 ligações abertas; ERC 0; `tools/check_netlist.py` OK.
 
 ## Parâmetros do pedido
 

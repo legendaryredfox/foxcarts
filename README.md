@@ -2,9 +2,9 @@
 
 Cartuchos regraváveis abertos para consoles retrô, pensados para ser **montado em casa**: componentes THT em soquete, PCB de 2 camadas, sem FPGA, CPLD, MCU ou SMD. O projeto não se limita a um console: a primeira placa é o **Famicom (60 pinos)**, o NES (72 pinos) é o próximo candidato, e outros cartuchos podem entrar depois, conforme o autor decidir.
 
-![PCB foxcarts Famicom v1.0, lado da etiqueta (render 3D)](docs/img/foxcarts-famicom-v1.0-top.png)
+![PCB foxcarts Famicom v1.0, lado da etiqueta (render 3D)](docs/img/foxcarts-famicom-v1.1-top.png)
 
-![PCB foxcarts Famicom v1.0, lado traseiro (render 3D)](docs/img/foxcarts-famicom-v1.0-bottom.png)
+![PCB foxcarts Famicom v1.0, lado traseiro (render 3D)](docs/img/foxcarts-famicom-v1.1-bottom.png)
 
 ## Roteiro
 

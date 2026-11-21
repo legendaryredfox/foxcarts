@@ -12,7 +12,7 @@ import os, shutil, sys
 import pcbnew
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from boards import CFG, PCB, ROOT, BOARD  # noqa: E402
+from boards import CFG, PCB, ROOT, BOARD, single_pad_nets  # noqa: E402
 TMP = os.environ.get("ROUTE_TMP", os.path.join(ROOT, BOARD, "hardware-v1.0", ".route_tmp"))
 TPCB = os.path.join(TMP, "route_tmp.kicad_pcb")
 DSN = os.path.join(TMP, "route_tmp.dsn")
@@ -24,9 +24,10 @@ TP_Y = 127.6 + DY  # y dos pontos de saida dos fingers (acima do topo dos pads, 
 def finger_points(b):
     j1 = {f.GetReference(): f for f in b.GetFootprints()}["J1"]
     out = []
+    lone = single_pad_nets(b)
     for pad in j1.Pads():
         net = pad.GetNet().GetNetname()
-        if not net or net.startswith("unconnected") or net == "/GND":
+        if not net or net.startswith("unconnected") or net == "/GND" or net in lone:
             continue
         front = pad.IsOnLayer(pcbnew.F_Cu)
         # o pino n (frente) e o n+36 (traseira) ficam no mesmo x: separar os pontos de saida em +-0,625 mm
@@ -102,10 +103,11 @@ def merge():
             print("tipo nao tratado:", tr.Type())
     # fingers: trilha do pad ate o ponto + via no ponto (liga as duas faces, qualquer que seja a face da chegada)
     j1 = {f.GetReference(): f for f in b.GetFootprints()}["J1"]
+    lone = single_pad_nets(b)
     for pad in j1.Pads():
         net = pad.GetNet()
         name = net.GetNetname()
-        if not name or name.startswith("unconnected"):
+        if not name or name.startswith("unconnected") or name in lone:
             continue
         pos = pad.GetPosition()
         layer = pcbnew.F_Cu if pad.IsOnLayer(pcbnew.F_Cu) else pcbnew.B_Cu
@@ -125,7 +127,7 @@ def merge():
                             for tr in b.GetTracks() if tr.Type() == pcbnew.PCB_TRACE_T and tr.GetNetname() == name)
         arrives_same = any(tr.GetLayer() == layer and (near(tr.GetStart()) or near(tr.GetEnd()))
                            for tr in b.GetTracks() if tr.Type() == pcbnew.PCB_TRACE_T and tr.GetNetname() == name and tr.GetWidth() != mm(w) or False)
-        if arrives_other:  # a rota chega pela outra face: a via liga as duas
+        if True:  # via sempre; drop_dangling_vias (finish) remove as que ficarem em uma face so
             v = pcbnew.PCB_VIA(b)
             v.SetPosition(pcbnew.VECTOR2I(px, mm(TP_Y))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3))
             v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); v.SetNet(net); b.Add(v)

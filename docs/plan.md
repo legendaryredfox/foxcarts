@@ -72,7 +72,7 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 ## Famicom e NES v1.1: flash em PLCC-32 (D33, decisão de 2026-11-21)
 
 - [ ] `_lib`: footprint `PLCC-32_THT-Socket` feito (2026-11-21); falta o símbolo/ligação de footprint (os números dos pinos são os mesmos do DIP-32).
-- [ ] Famicom v1.1: trocar o footprint da flash, relayout, DRC 0, gerbers, BOM, `PEDIDO.md`.
+- [x] Famicom v1.1 (2026-11-21): flash em PLCC-32 THT, relayout pelo Freerouting (`BOARD=famicom`, `tools/build_board.sh famicom`), DRC 0, 0 ligações abertas, paridade 0, ERC 0, `check_netlist` OK; gerbers, BOM, renders e docs em v1.1. **Não enviado à JLCPCB.** Mudanças em relação à v1.0: U1 em PLCC-32; layout refeito (a v1.0 está no commit `d16737f`).
 - [ ] NES v1.1: idem, pelos scripts (`gen_nes.py`, `layout_nes.py`, `build_nes.sh`).
 - [ ] Escolher e conferir o soquete (altura na carcaça, disponibilidade) e o extrator de PLCC.
 

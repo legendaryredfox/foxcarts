@@ -9,6 +9,10 @@ PY=/usr/bin/python3
 PCB=$BOARD/hardware-v1.0/foxcart.kicad_pcb
 $PY tools/layout_nes.py        # contorno, posicoes, keepouts, zonas
 $PY tools/route_nes.py merge   # trilhas/vias do Freerouting + stubs dos fingers
+if [ "$BOARD" = famicom ]; then
+  # finger 30 (+5V): o Freerouting deixa essa ligacao aberta; o A* fecha antes de as zonas serem acabadas
+  $PY tools/route_astar.py $PCB /+5V 164.955 129.1 F C6 1 0.3
+fi
 $PY tools/finish_nes.py        # zonas, GND dos fingers, vias de costura, serigrafia
 if [ "$BOARD" = nes ]; then
   $PY tools/route_astar.py $PCB /GND 82.125 126.2 F C3 2 0.3

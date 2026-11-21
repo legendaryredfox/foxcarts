@@ -1,4 +1,4 @@
-# Teste, foxcarts Famicom v1.0
+# Teste, foxcarts Famicom v1.1
 
 Rascunho (fase 7). Quem executa os testes com hardware real é o usuário; **registre os resultados em `docs/historico/`** (data, o que foi medido, fotos se houver). Fonte da pinagem: `famicom/docs/pinmap.md`.
 
