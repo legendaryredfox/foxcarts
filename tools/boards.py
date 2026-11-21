@@ -28,7 +28,7 @@ CFG = {
         strip_x=(70, 184), strip_ymax=143,
         solid=[("U3", "10"), ("U8", "4"), ("C4", "2"), ("U1", "16"), ("U7", "8"), ("C1", "2"), ("U4", "13"), ("C5", "2")],
         gnd_link=("82.125", "125.0", "F", "C3", "2"), gnd_vy=125.0,
-        silk=[("foxcarts NES v1.0  2026-11-21", 128, 64.9, 0, "F", 0.8), ("github.com/legendaryredfox/foxcarts", 128, 66.5, 0, "F", 0.8),
+        silk=[("foxcarts NES v1.1  2026-11-21", 128, 64.9, 0, "F", 0.8), ("github.com/legendaryredfox/foxcarts", 128, 66.5, 0, "F", 0.8),
               ("Hardware CC BY-NC-SA 4.0 | Software PolyForm Noncommercial 1.0.0", 132, 73.0, 0, "F", 0.8),
               ("Base: OSCR | medidas: NES-EWROM-01 (TAPR OHL)", 132, 74.5, 0, "F", 0.8), ("CIC: so U7 OU U8", 157, 69.0, 0, "F", 0.8),
               ("ETIQUETA 1-36", 79.8, 124.0, 90, "F", 0.8), ("TRASEIRO 37-72", 79.8, 112.0, 90, "B", 0.8)],
