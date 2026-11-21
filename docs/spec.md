@@ -52,7 +52,7 @@ Cartucho **Famicom regravável**, montável em casa com ferro de solda, de custo
 
 | Risco | Mitigação |
 |---|---|
-| Gravador do OSCR nunca rodou em hardware (D77) | Testar também com TL866/T48; isolar falhas gravador vs. PCB |
+| Gravador do OSCR nunca rodou em hardware (D77) | Seguir o roteiro de bancada do `oscr_minimal` (`teste-de-bancada.md`); isolar falhas gravador vs. PCB |
 | Registrador do mapper 30 não confirmado no nesdev | Fase 1 fecha antes do esquemático |
 | Contatos de HASL desgastam | Aceito; ENIG opcional |
 | Espessura 1,2 mm vem de fontes de terceiros | Confirmar com um cartucho real, se houver |

@@ -59,9 +59,9 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 - [ ] `docs/montagem.md` (ordem de solda: resistores/capacitores, soquetes, jumpers, CIs por último) e `docs/teste.md`.
 - [ ] Testes sem energia (continuidade, curto 5 V–GND), depois com energia.
 
-## Fase 8 — Primeira gravação (1 dia, após ter a placa do gravador ou TL866)
+## Fase 8 — Primeira gravação (1 dia, após ter a placa do `oscr_minimal/boards/famicom`)
 
-- [ ] Gravar a flash (ou via `oscr_minimal`, após o usuário encomendar `boards/famicom`).
+- [ ] Gravar a flash pelo `oscr_minimal` (após o usuário encomendar `boards/famicom`), seguindo o roteiro de bancada do lado dele.
 - [ ] `DETECT` → ID `0xBFB7`, `WRITE_ROM` com ROM de teste, `DUMP_ROM`, CRC32.
 - [ ] Rodar no Famicom (ou no NES por adaptador). Logs em `docs/historico/`.
 
@@ -72,7 +72,7 @@ Base: `CLAUDE.md` (fases e pontos de parada ⏸) e `docs/spec.md`. Marque o que 
 
 ## Dependências e caminho crítico
 
-Fase 1 → 2 → 3 → 4 → 5 → 6 → encomenda → 7 → 8. A placa do `oscr_minimal/boards/famicom` (ainda não encomendada) bloqueia só o caminho "gravação in-circuit"; o TL866/T48 contorna isso.
+Fase 1 → 2 → 3 → 4 → 5 → 6 → encomenda → 7 → 8. A placa do `oscr_minimal/boards/famicom` (ainda não encomendada) é o gravador do projeto e bloqueia a fase 8 até ser encomendada e montada.
 
 ## Respostas do usuário (2026-11-18)
 
@@ -81,7 +81,7 @@ Fase 1 → 2 → 3 → 4 → 5 → 6 → encomenda → 7 → 8. A placa do `oscr
 3. Tem Famicom.
 4. Licença: livre para uso não comercial (CC BY-NC-SA 4.0 hardware, PolyForm Noncommercial software).
 
-## Tarefa paralela G0 — Gravador Uno (antes da Fase 8)
+## Tarefa paralela G0 — Gravador Uno: **CANCELADA em 2026-11-21** (o usuário decidiu usar o `oscr_minimal`; o que já existe fica como arquivo/reserva)
 
 - [x] (2026-11-21) Baixar o TommyPROM em `vendor/` (só leitura); ler hardware e driver SST39SF.
 - [ ] Conferir datasheet oficial (5 V, tempos, comandos, pinout DIP-32). Licença do TommyPROM: **não encontrada** (D21).

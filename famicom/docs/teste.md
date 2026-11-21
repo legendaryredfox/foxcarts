@@ -12,9 +12,9 @@ Rascunho (fase 7). Quem executa os testes com hardware real é o usuário; **reg
 ## Parte 2: CIs no soquete, sem console
 
 1. Coloque os CIs, pino 1 alinhado.
-2. Cartucho no slot do `oscr_minimal/boards/famicom` (ainda **não encomendado** pelo usuário, 2026-11-18) ou no gravador Uno (`docs/referencia/gravador-uno.md`).
+2. Cartucho no slot do `oscr_minimal/boards/famicom` (o gravador do projeto, D22; ainda **não encomendado** pelo usuário). O roteiro de bancada do lado do gravador é `oscr_minimal/docs/referencia/teste-de-bancada.md`, seção "Gravação em flash de NES (cartucho foxcarts, mapper 30)": use os passos de lá para ID, 16 KB, leitura de volta, 512 KB (`--fill-kb 512`) e console. Antes, valide a leitura (`dump`) do gravador com um cartucho comum.
 3. `INFO` e `DETECT` do NES no firmware do OSCR. Esperado: `flashid == 0xBFB7`, mensagem "NESmaker Flash Found".
-4. Se falhar, **isole antes de culpar um lado**: o gravador do OSCR nunca rodou em hardware (`oscr_minimal/docs/referencia/funcoes-oscr.md`), e o risco D-P4 (`NESmaker_ID` lê com A14=1) também pode causar falha de `DETECT`.
+4. Se falhar, **isole antes de culpar um lado**: o gravador do OSCR nunca rodou em hardware (`oscr_minimal/docs/referencia/funcoes-oscr.md`), e o risco D-P4 (`NESmaker_ID` lê com A14=1) também pode causar falha de `DETECT` (mitigado: o firmware tenta de novo com banco 0, `oscr_minimal` D194).
 
 ## Parte 3: gravação
 

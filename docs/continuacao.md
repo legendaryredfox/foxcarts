@@ -19,7 +19,7 @@ Atualizado: 2026-11-18.
 
 - **Fase 6 (preparação, 2026-11-21)**: recortes do contorno mantidos (D19; houve uma remoção e uma restauração, a placa voltou ao estado do commit `1efe989`). DRC 0/0, ERC 0, `check_netlist.py` OK. Gerbers, drill, zip (`famicom/fab/`), `bom-v1.0.csv`; `PEDIDO.md` (D20: verde, HASL, sem chanfro pago), `famicom/docs/bom.md`, `montagem.md`, `teste.md` (rascunhos). Descrição do repositório e título do README não limitam o projeto a NES/Famicom. **Nada enviado à JLCPCB.** Falta: revisão visual do usuário (⏸ fase 5), abrir o zip num visualizador independente, preços/fornecedores da BOM, medir espessura da PCB e pinos 31/45/46 num cartucho real, aprovar a fase 6.
 
-- **G0 (gravador Uno), 2026-11-21**: TommyPROM clonado em `vendor/` (sem licença no clone, D21: não redistribuir), mapa de ligações Uno → 2× 74HC595 → DIP-32 extraído do código, guia de protoboard em `tools/gravador_uno/README.md` (rascunho, nada montado). Falta: datasheet oficial da flash (pinout/tempos), shield KiCad, montar e gravar/ler de verdade, medir o tempo.
+- **Gravador (2026-11-21)**: o usuário decidiu usar o `oscr_minimal` (D22). G0 cancelada; guia do Uno arquivado em `tools/gravador_uno/`. TommyPROM clonado em `vendor/` (uso autorizado, D21). Fase 8 depende de o usuário encomendar `oscr_minimal/boards/famicom` (v1.1, revisar layout antes). Roteiro de bancada: `oscr_minimal/docs/referencia/teste-de-bancada.md`.
 
 ## Como retomar
 
@@ -29,5 +29,4 @@ Atualizado: 2026-11-18.
 ## Pendências do usuário
 
 - Medir com paquímetro a espessura da PCB de um cartucho Famicom real (confirmar 1,2 mm).
-- Decidir se o gravador Uno também vira shield KiCad (plano G0) ou só protoboard/perfurada. Registrado no plano: as duas formas.
 - Encomendar (ou não) `oscr_minimal/boards/famicom`.

@@ -29,14 +29,14 @@ O arquivo `open-nes-famicom-flashcart.md` na raiz é uma pesquisa de projetos ex
 | Tema | Decisão |
 |---|---|
 | Arquitetura | Flash paralela NOR + lógica 74HC/GAL em DIP. Sem FPGA, sem CPLD, sem MCU no cartucho |
-| Gravação | **Pelo gravador `oscr_minimal`** (seção 2), pelo próprio slot do cartucho, com o cartucho fora do console. O cartucho não tem USB nem MCU. Gravador de apoio (decidido 2026-11-18): **Arduino Uno + 2× 74HC595 (A0–A15) + pinos D10–D12 (A16–A18), com soquete ZIF/torneado DIP-32**, firmware **TommyPROM** (suporta SST39SF040). O usuário **não tem TL866/T48**; só tem o que está no `oscr_minimal` (Arduino Uno, fonte de 13 V, PICkit 2 clone, o Mega). Detalhes em `docs/referencia/gravador-uno.md` |
+| Gravação | **Pelo gravador `oscr_minimal`** (seção 2), pelo próprio slot do cartucho, com o cartucho fora do console. O cartucho não tem USB nem MCU. **Decisão do usuário (2026-11-21): o gravador é o `oscr_minimal`; o gravador de apoio com Arduino Uno + TommyPROM foi descartado** (o guia em `tools/gravador_uno/` fica só como arquivo/reserva). O usuário **não tem TL866/T48**. Roteiro de bancada do lado do gravador: `oscr_minimal/docs/referencia/teste-de-bancada.md`, seção "Gravação em flash de NES (cartucho foxcarts, mapper 30)" |
 | Console | **Famicom primeiro** (60 pinos). NES (72 pinos) em fase posterior |
 | Mapper alvo da fase 1 | **30 (UNROM 512 / NES Maker)**: é o único com gravação em flash já implementada no OSCR (seção 2). |
 | Outros mappers (0, 2, 3, 7, depois 1 e 4) | Desejo do usuário (2026-11-18): **todos, desde que não aumente o custo**. Regra: a placa não ganha chip extra por isso. Só entram o que custa zero na BOM: footprints não montados (DNP) e jumpers de solda. Mappers sem gravação no OSCR dependem de código novo no `oscr_minimal` (nota em `oscr_minimal/docs/planos/cartuchos-foxcarts.md`) |
 | Soquete da flash | **Sim**: DIP-32 (decidido 2026-11-18) |
 | Espelhamento | Decisão do agente (2026-11-18): **pelo registrador do mapper 30** (bit 7, one-screen) mais jumper de solda para H/V fixo; sem chip extra. Confirmar na fase 1 contra o nesdev UNROM512 |
 | Licença | **Livre para uso não comercial** (confirmado pelo usuário, 2026-11-18). **Hardware e documentação: CC BY-NC-SA 4.0. Software próprio: PolyForm Noncommercial 1.0.0.** Código de terceiros mantém a licença original (TommyPROM, OSCR: conferir e respeitar; GPL não pode ser relicenciado como "não comercial"). Material do repositório de medidas é TAPR OHL |
-| Gravador oscr_minimal | Usuário **ainda não encomendou** a placa `boards/famicom` (2026-11-18). Até lá, gravação pelo gravador Uno (ver acima) |
+| Gravador oscr_minimal | É o gravador do projeto (2026-11-21). Usuário **ainda não encomendou** a placa `boards/famicom` (2026-11-18; o `oscr_minimal` a tem na v1.1, "nada encomendado nem montado"). Sem ela, a fase 8 espera |
 | Flash | SST39SF040 (512 KB, 5 V, **DIP-32**, ID `0xBFB7`). SST39SF010A/020A (DIP-32) como variantes menores |
 | CHR | CHR-RAM em SRAM DIP (ex.: 62256, 32 KB). CHR-ROM só se um mapper futuro exigir |
 | Tensão | 5 V (alimentada pelo console) |
@@ -87,7 +87,7 @@ O código do OSCR (`NES.cpp`, `NESmaker_*`) define o que a PCB tem que fazer. Le
 │   ├── referencia/              # mapper30.md, flash-sst39sf040.md, pinout dos conectores, gravacao.md
 │   └── historico/               # pesquisas e revisões datadas
 ├── tools/                       # check_netlist.py e afins
-│   └── gravador_uno/            # gravador de flash: guia de protoboard/perfurada + shield KiCad para Arduino Uno (docs/referencia/gravador-uno.md)
+│   └── gravador_uno/            # ARQUIVADO (2026-11-21): guia de reserva com Arduino Uno + TommyPROM; o gravador é o oscr_minimal (docs/referencia/gravador-uno.md)
 └── vendor/                      # (opcional) clones só de leitura: famicart, Cartridge-NES, nes-cnrom
 ```
 
@@ -186,7 +186,7 @@ Faça um commit git ao fim de cada fase quando o repo estiver sob git.
 
 - Medidas reais do cartucho Famicom e da carcaça (espessura da PCB, 1,2 mm ou 1,6 mm).
 - Medidas: resolvidas pela pesquisa (seção 6). O usuário tem Famicom ou NES com adaptador 60→72 para o teste final? Se tiver um cartucho, medir a espessura com paquímetro só para confirmar 1,2 mm.
-- Quando encomendar a placa `oscr_minimal/boards/famicom` (sem ela, a gravação é por gravador externo).
+- Quando encomendar a placa `oscr_minimal/boards/famicom` (é o gravador do projeto; sem ela, a fase 8 espera).
 - Licença final (seção 1) e cor da placa/silkscreen.
 - Como cobrir mappers 0/2/3/7 sem custo: jumpers e footprint DNP de um GAL (ATF22V10 DIP) foram sugeridos; decidir na fase 2 se cabe sem crescer a PCB.
 

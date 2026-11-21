@@ -1,5 +1,7 @@
 # Gravador de flash com Arduino Uno (SST39SF040)
 
+> **ARQUIVADO (2026-11-21):** o gravador do projeto é o `oscr_minimal` (D22). Esta nota fica só como reserva, caso um dia seja preciso gravar fora do `oscr_minimal`.
+
 Estado: **plano com verificação parcial**, nada montado nem testado (2026-11-18; atualizado em 2026-11-21). Serve para gravar a flash do cartucho enquanto o usuário não tem a placa `oscr_minimal/boards/famicom` nem um TL866/T48.
 
 ## Por que é possível
