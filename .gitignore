@@ -13,3 +13,6 @@ _autosave-*
 *.bak
 *.tmp
 .DS_Store
+
+# roteamento temporario do NES
+nes/hardware-v1.0/.route_tmp/

@@ -27,6 +27,8 @@ Atualizado: 2026-11-18.
 
 - **Roteiro (2026-11-21)**: Famicom → NES → Mega Drive → SNES (Super FX com processador alternativo). Ver `docs/roadmap.md` e D26.
 
+- **NES, layout (2026-11-21)**: placa roteada (100 × 78,1 mm), DRC 0, paridade 0, `check_netlist --board nes` OK; renders em `docs/img/foxcarts-nes-v1.0-*.png`; gerbers/zip/BOM/`PEDIDO.md` em `nes/fab/` (não enviados). `sh tools/build_nes.sh` refaz a placa a partir do roteamento da placa temporária. Falta: aprovação do pinmap e do `cic.md`, medir cartucho NES real (D-N3), revisão do usuário, gerbers em visualizador independente.
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.

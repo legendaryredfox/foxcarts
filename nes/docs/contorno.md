@@ -15,16 +15,18 @@ Estado: **rascunho de 2026-11-21.** Medidas de `Gumball2415/NES-Famicom-Cartridg
 
 `emeargt/nes-cnrom` (NES-CN-ROM-256-05): 99,7 × 63,9 mm no total, corpo de 49,6 mm de altura, aba de 93,5 × 14,3 mm, com recortes laterais na mesma posição relativa à base da aba (17,1–25,7 mm acima dela). O README dele diz que as dimensões batem com o original e que serve em carcaças padrão e de reprodução.
 
-## Decisão (D25)
+## Decisão (D25, revisada em 2026-11-21)
 
-Usar o **mesmo perfil lateral e a mesma aba da EWROM, com o corpo reduzido a 49,6 mm de altura** (altura do corpo da placa CNROM): fica 100,0 × 64,1 mm, **dentro do limite de 100 × 100 mm do pedido mais barato da JLCPCB** (a EWROM inteira, 100 × 110, passaria desse limite). Sem os dois furos da parte alta.
+Perfil lateral e aba da EWROM (medidas TAPR OHL), com o **corpo alongado para 63,6 mm** de altura (y 63,4 a 127,0): **100,0 × 78,1 mm** no total, dentro do limite de 100 × 100 mm do pedido mais barato da JLCPCB e abaixo dos 110 mm da EWROM inteira, que se sabe caber na carcaça (medida pelo autor do repositório). Sem os dois furos da parte alta.
 
-Contorno proposto (coordenadas do arquivo da EWROM, topo em y = 77,4):
+A primeira proposta era um corpo de 49,6 mm (altura do corpo da CNROM do `nes-cnrom`, afirmação do autor). Não deu para rotear nessa altura: os 57 sinais dos fingers precisam de um canal de ~13 mm entre a flash/SRAM e a aba. O usuário autorizou crescer em y desde que caiba na carcaça (2026-11-21).
+
+Contorno (coordenadas do arquivo da EWROM; só o topo mudou):
 
 ```
-(77,0; 77,4) → (177,0; 77,4) → (177,0; 99,0) → (172,0; 99,0) → (172,0; 101,5) → (175,5; 101,5) → (175,5; 107,5) →
+(77,0; 63,4) → (177,0; 63,4) → (177,0; 99,0) → (172,0; 99,0) → (172,0; 101,5) → (175,5; 101,5) → (175,5; 107,5) →
 (177,0; 107,5) → (177,0; 127,0) → (173,75; 127,0) → (173,75; 141,5) → (80,25; 141,5) → (80,25; 127,0) → (77,0; 127,0) →
-(77,0; 110,0) → (78,5; 110,0) → (78,5; 104,0) → (82,0; 104,0) → (82,0; 101,5) → (77,0; 101,5) → (77,0; 77,4)
+(77,0; 110,0) → (78,5; 110,0) → (78,5; 104,0) → (82,0; 104,0) → (82,0; 101,5) → (77,0; 101,5) → (77,0; 63,4)
 ```
 
-**PENDENTE (usuário, com um cartucho NES real):** conferir comprimento do corpo, largura da aba, posição dos recortes e espessura da PCB (1,2 mm segundo o `nes-cnrom` e o arquivo da EWROM; D-N3). Se o corpo curto não servir na carcaça, voltar ao corpo inteiro da EWROM.
+**PENDENTE (usuário, com um cartucho NES real):** conferir se o comprimento do corpo (63,6 mm) cabe na carcaça, a largura da aba, a posição dos recortes e a espessura da PCB (1,2 mm, D-N3).
