@@ -16,6 +16,7 @@ Arquivos: `gerbers-v1.0/` e `foxcart-v1.0-gerbers.zip` (gerbers + `foxcart.drl`;
 
 ## Pendências antes de pedir
 
+0. **Passo do slot de 72 pinos do Turbo Game** (D29): se for 2,54 mm em vez de 2,50 mm, os fingers das pontas ficam deslocados; medir antes de pedir (`docs/referencia/conectores-clones.md`).
 1. **Medir um cartucho NES real**: comprimento do corpo (63,6 mm), largura da aba (93,5 mm), recortes laterais e espessura. O corpo foi alongado em relação ao CNROM (D25).
 2. **Janela de máscara dos fingers**: o desenho do repositório de medidas expõe 5,5 mm de cobre na face da etiqueta e 10 mm na traseira (vem da `NES-EWROM-01`); conferir num cartucho real.
 3. **Aprovar `nes/docs/pinmap.md` e `nes/docs/cic.md`** (⏸).

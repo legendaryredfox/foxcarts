@@ -37,4 +37,5 @@ Atualizado: 2026-11-18.
 ## Pendências do usuário
 
 - Medir com paquímetro a espessura da PCB de um cartucho Famicom real (confirmar 1,2 mm).
+- Medir o passo do slot de 72 pinos do Turbo Game (distância entre contatos extremos da mesma fileira ÷ 35: 2,50 ou 2,54 mm) e a espessura da repro nos fingers (D29, `docs/referencia/conectores-clones.md`).
 - Encomendar (ou não) `oscr_minimal/boards/famicom`.
