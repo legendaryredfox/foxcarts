@@ -38,3 +38,38 @@ Divergência: Open-ED tem 66 mm de altura, o smdCart diz que o máximo é cerca 
 ## Licenças
 
 Open-ED: MIT. MD-Flash-Cart-4MB: CERN OHL v1.2. smdCart: MPL-2.0. MouseBiteLabs/Genesis-Cartridges: CC-BY-SA-4.0 (README sem medidas). **Só fatos e medidas foram usados**; o footprint e a placa são redesenhados (regra do projeto, CLAUDE.md seção 8). O MD-Flash-Cart-4MB e o smdCart não servem de base de layout sem rever a licença.
+
+
+## Terceira fonte do dedo (2026-11-22)
+
+`GENESIS-EDGE.kicad_mod` em `soniccd123/Genesis-FeRAM-Cart` e `soniccd123/OpenDrive-Genesis` (créditos a db-electronics; **sem LICENSE**, só a medida foi usada): 64 pads SMD **1,905 × 6,858 mm**, passo 2,54 mm, A em B.Cu (A1 à esquerda), B em F.Cu, máscara aberta nas duas faces, sem pasta. Três valores agora: 2,0 × 6,5 (Open-ED), 1,52 × 6,0 (MD-Flash-Cart-4MB), 1,905 × 6,858. Footprint provisório do projeto: **1,9 × 6,5 mm** (D35). Continua PENDENTE medir um cartucho real.
+
+
+## Medida do usuário (2026-11-23)
+
+O usuário mediu o cartucho: **83 mm (largura) × 49 mm (altura, dedos incluídos) × 2 mm**. Disse que a PCB pode **crescer 15 mm para cima**: altura máxima **64 mm**, dedos incluídos. Sobre o 2 mm, o usuário confirmou **manter a espessura em 1,6 mm** (D31; padrão da JLCPCB e das três fontes abertas). Contorno do projeto: **83,0 × 64,0 mm** (antes 83,5 × 66,0, do Open-ED). A divergência de altura (66 ou 60 mm) fica resolvida por esta medida; o dedo exato continua PENDENTE (D35).
+
+## Dedos e furos de fixação (usuário, 2026-11-23)
+
+- **(substituído pelo D43: dedo 1,905 × 6,858 mm, dado online)** Comprimento do dedo: 12,5 mm (o usuário escreveu "1,25 cm"; interpretado como comprimento). Largura continua 1,9 mm (provisória, D35). As fontes abertas davam 6,0 a 6,9 mm: a medida do usuário vence.
+- **Dois furos de fixação** a **33 mm de altura** (contados da borda dos dedos, premissa minha) e a **7 mm da borda lateral**: centros em 7 mm e 76 mm de x, distância entre furos 69 mm (o smdCart cita ≈ 70 mm). **Diâmetro PENDENTE:** uso 6,75 mm (valor do smdCart, não medido). Furo não galvanizado.
+
+### Furos: diâmetro e distância (2026-11-23, preferência do usuário por dados online)
+
+O usuário mediu o furo em **6 mm**, mas pediu para **preferir os dados online** nas furações. Usado o do smdCart (README, único dado online achado): **Ø 6,75 mm** (+≈ 1 mm se galvanizado; aqui não galvanizado) e **70 mm entre os furos**, o que põe os centros a **6,5 mm** da borda lateral (o usuário disse 7 mm; diferença de 0,5 mm). A altura **33 mm** vem só do usuário (sem dado online). Centros: x = 106,5 e 176,5, y = 81,0 (placa em X0=100, Y1=114). Não achei outra fonte; o padrão de furos muda entre carcaças (Genesis, 32X, EA). Para voltar ao valor medido: `HOLE_D`/`HOLE_DX` em `tools/layout_md.py`.
+
+## Dedo do conector: pesquisa em repositórios (2026-11-23, D43)
+
+O usuário pediu para pesquisar os dedos na internet (GitHub, GitLab, buscadores) e usar os dados. Clonei 19 repositórios do GitHub e li os `.kicad_pcb` e `.kicad_mod` (pads retangulares de 64 contatos). Buscas no GitLab (API) e em buscadores não acharam projeto de cartucho Mega Drive com medida de dedo; o único GitLab ligado ao assunto é o do MegaWiFi (só firmware). Resultados (largura × comprimento do pad):
+
+| Largura × comprimento (mm) | Onde |
+|---|---|
+| **1,905 × 6,858** (0,075 × 0,27 pol) | `GENESIS-EDGE` (db-electronics) em Bobrowicz/Sega-Genesis-Flash-Cart, soniccd123/OpenDrive-Genesis, soniccd123/Genesis-FeRAM-Cart; mesmo valor em windsorschmidt/md-flashcart |
+| 1,778 × 6,096 (0,07 × 0,24 pol) | ponchick/MD-Cart-1x16bit (e -SRAM) e viuhimciuc/Cartridge-SEGA (placas GEN-CART-171, cópias de placas originais) |
+| 1,78 × 6,985 | jkfritcher/ps1_md_cart |
+| 1,6764 × 6,4516 | X-death25/X-Flash |
+| 1,524 × 6,0 | tehKaiN/smdCart, MiGeRA/MD-Flash-Cart-4MB |
+| 1,524 × 5,08 | MouseBiteLabs/Genesis-Cartridges (59 pads) |
+| 2,0 × 6,5 | Krikzz Open-ED |
+
+Faixa: largura 1,524 a 2,0 mm; comprimento 5,08 a 6,985 mm. **Nenhuma fonte chega perto de 12,5 mm** (o usuário mediu 12,5 mm no cartucho; ele pediu para usar os dados online). **Escolha: 1,905 × 6,858 mm** (valor mais repetido, dentro da faixa; comprimento maior dá mais margem ao contato do soquete sem tocar nos vizinhos, folga entre dedos 0,635 mm). Sem máscara sobre os dedos. Chanfro: 30° (PCBWay Advanced Flash) ou 45° (Tindie vgcables): a decidir no pedido. Fontes sem arquivo LICENSE ou com licenças diferentes: só a medida foi usada.

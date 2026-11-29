@@ -29,5 +29,5 @@ Arquivos: `gerbers-v1.1/` (gerbers + `foxcart.drl`) e `foxcart-v1.1-gerbers.zip`
 ## Conferido nos arquivos gerados
 
 - Camadas: `F.Cu`, `B.Cu`, máscaras, serigrafias, `Edge.Cuts`.
-- Furação: 2 diâmetros, 0,30 mm (vias) e 0,80 mm (furos de componente, todos PTH), em `foxcart.drl` (Excellon, mm, origem absoluta).
+- Furação: 3 diâmetros, 0,30 mm (73 vias), 0,40 mm (1 via) e 0,80 mm (furos de componente, todos PTH), em `foxcart.drl` (Excellon, mm, origem absoluta). Revisão de 2026-11-22: o texto anterior dizia 2 diâmetros.
 - Fingers: máscara aberta (`--subtract-soldermask`), sem solda de máscara por cima.

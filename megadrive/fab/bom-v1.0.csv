@@ -1,0 +1,6 @@
+"Ref","Valor","Footprint","Qtd"
+"C1-C5","100nF","foxcarts:C_Disc_D5.0mm_W2.5mm_P5.00mm","5"
+"J1","MD_Edge_64","foxcarts:MD_Edge_64","1"
+"JP1","/WE do byte alto (fechar 1-2 /UWR ou 3-2 /LWR)","foxcarts:SolderJumper-3_P1.3mm_Open_Pad1.0x1.5mm","1"
+"U1,U2,U3,U4","SST39SF040-70-4C-NHE (PLCC-32) em soquete PLCC-32 THT","foxcarts:PLCC-32_THT-Socket","4"
+"U5","74HCT139","foxcarts:DIP-16_W7.62mm_Socket","1"

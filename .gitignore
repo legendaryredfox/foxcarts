@@ -20,3 +20,6 @@ nes/hardware-v1.0/.route_tmp/
 # roteamento temporario do Famicom
 famicom/hardware-v1.0/.route_tmp/
 __pycache__/
+
+# roteamento temporario do Mega Drive
+megadrive/hardware-v1.0/.route_tmp/

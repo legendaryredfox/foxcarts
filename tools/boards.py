@@ -58,6 +58,7 @@ CFG = {
               ("TRASEIRO 31-60", 85.2, 110.0, 90, "B", 0.9)],
         ref_j1=(127, 130.0 - 1.0),
     ),
+    "md": {},  # Mega Drive: layout_md.py/route_md.py tem a propria configuracao; aqui so para o ses_import.py importar
 }[BOARD]
 
 def single_pad_nets(b):

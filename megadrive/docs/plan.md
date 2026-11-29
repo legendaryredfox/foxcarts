@@ -19,26 +19,26 @@ Base: `megadrive/docs/spec.md`, `CLAUDE.md` seção 9 (fases e ⏸) e o método 
 - [ ] Mapa de memória: ROM `$000000`–`$3FFFFF`, janela de SRAM e registrador `$A130F1`, SSF2 (`$A130F3`–`$A130FF`), região do Paprium.
 - [ ] Tempo de acesso de ROM do 68000 do MD e margem de uma SST39SF040-70 (e do 74HC/74HCT).
 - [ ] Como o `md_rewriter` e o `oscr_minimal` endereçam e gravam: palavras, `/UWR` e `/LWR`, ID, comandos `5555h`/`2AAAh` em pares de 8 bits. Escrever `docs/referencia/megadrive-gravacao.md`.
-- [x] (fontes abertas) Espessura 1,6 mm, passo 2,54 mm, contorno ≈ 83,5 mm, dedos 2,0 × 6,5 ou 1,52 × 6,0 mm; falta a altura da carcaça e o dedo exato (`medidas.md`). Conferir com cartucho real é opcional.
+- [x] (fontes abertas) Espessura 1,6 mm, passo 2,54 mm, contorno 83 × 64 mm (medida do usuário, D38), dedos 2,0 × 6,5 ou 1,52 × 6,0 mm; falta a altura da carcaça e o dedo exato (`medidas.md`). Conferir com cartucho real é opcional.
 - **Saída:** pinmap aprovado, contrato com os gravadores fechado.
 
 ## Fase M2 — Esquemático conceitual ⏸ (MD-2)
 
-- [ ] Blocos: conector, 4× SST39SF040 em **soquete PLCC-32 THT** (2 pares; D33), decodificação do par (74HC139 ou lógica mínima), `/CART` ao GND, desacoplamento.
+- [x] (rascunho 2026-11-22, aguarda ⏸) Blocos: conector, 4× SST39SF040 em **soquete PLCC-32 THT** (2 pares; D33), decodificação do par (74HC139 ou lógica mínima), `/CART` ao GND, desacoplamento.
 - [ ] Variante com save: SRAM 62256 SOP-28 + CR2032 (D31, exceção à regra de bateria), `$A130F1`, `/CAS2`; o footprint SOIC-28 também aceita FRAM FM1808B-SG; circuito da bateria (diodos, `/CE` em baixa) a definir em M2.
-- [ ] BOM THT com disponibilidade e duas fontes por linha.
+- [x] (rascunho 2026-11-22) BOM THT em `megadrive/docs/bom.md` e `megadrive/COMPONENTS.md`; preço, estoque e duas fontes por linha PENDENTES.
 - **Saída:** blocos e BOM aprovados.
 
 ## Fase M3 — Footprints ⏸
 
-- [ ] `_lib/foxcarts.pretty/MD_Edge_64.kicad_mod` (2×32 pads; medidas do cartucho real e de fonte pública, **atribuição se vier de repositório**) e símbolo no `_lib/foxcarts.kicad_sym`.
+- [x] (provisório, D35) `_lib/foxcarts.pretty/MD_Edge_64.kicad_mod` (2×32 pads; medidas do cartucho real e de fonte pública, **atribuição se vier de repositório**) e símbolo no `_lib/foxcarts.kicad_sym`.
 - [ ] Reaproveitar `PLCC-32_THT-Socket` (já em `_lib/`, D33) e DIP-28.
 - [ ] Contorno do corpo (a medir) e aba; pesquisar o perfil do cartucho MD (largura, recortes).
 
 ## Fase M4 — Esquemático
 
-- [ ] Gerar com `tools/gen_md.py` (a criar; modelo `tools/gen_nes.py`): ERC 0.
-- [ ] `tools/check_netlist.py --board md`: 64 pinos, VCC/GND de todo CI, `/CE`/`/OE`/`/WE` das flash só das fontes previstas.
+- [x] (2026-11-22, D37) Gerar com `tools/gen_md.py` (modelo `tools/gen_nes.py`): ERC 0.
+- [x] (2026-11-22, D37) `tools/check_netlist.py --board md`: 64 pinos, VCC/GND de todo CI, `/CE`/`/OE`/`/WE` das flash só das fontes previstas.
 
 ## Fase M5 — Layout e roteamento ⏸
 

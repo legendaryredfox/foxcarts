@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Confere a netlist do KiCad contra o pinmap.md da variante (famicom ou nes).
 
-Uso: python3 -I tools/check_netlist.py [--board famicom|nes] [netlist.net]
+Uso: python3 -I tools/check_netlist.py [--board famicom|nes|md] [netlist.net]
 Sem netlist, exporta com kicad-cli a partir de <board>/hardware-v1.0/foxcart.kicad_sch.
 Padrão: famicom. Sai com código 1 e lista as divergências.
 """
@@ -12,10 +12,11 @@ BOARD = "famicom"
 args = sys.argv[1:]
 if "--board" in args:
     i = args.index("--board"); BOARD = args[i + 1]; del args[i:i + 2]
-assert BOARD in ("famicom", "nes"), BOARD
-NPINS = 60 if BOARD == "famicom" else 72
-SCH = os.path.join(ROOT, BOARD, "hardware-v1.0", "foxcart.kicad_sch")
-PINMAP = os.path.join(ROOT, BOARD, "docs", "pinmap.md")
+assert BOARD in ("famicom", "nes", "md"), BOARD
+NPINS = {"famicom": 60, "nes": 72, "md": 64}[BOARD]
+BDIR = "megadrive" if BOARD == "md" else BOARD
+SCH = os.path.join(ROOT, BDIR, "hardware-v1.0", "foxcart.kicad_sch")
+PINMAP = os.path.join(ROOT, BDIR, "docs", "pinmap.md")
 
 SPECIAL_NES = {"CPU R/W": "CPU_RW", "PPU /RD": "PPU_nRD", "PPU /WR": "PPU_nWR", "PPU /A13": "PPU_nA13", "CIRAM /CE": "PPU_nA13",
                "/ROMSEL": "nROMSEL", "CIC toPak": "CIC_TOPAK", "CIC toMB": "CIC_TOMB", "CIC +RST": "CIC_RST", "CIC CLK": "CIC_CLK",
@@ -35,6 +36,62 @@ def expected_net(sig):
     if sig in SPECIAL:
         return SPECIAL[sig]
     return sig.replace(" ", "_")
+
+# ---------------------------------------------------------------- Mega Drive MD-2 (D34, megadrive/docs/esquema.md)
+MD_USED = {"GND": "GND", "VCC": "+5V", "/CAS0": "nCAS0", "/CE_0": "nCE0", "/LWR": "nLWR", "/UWR": "nUWR"}
+MD_USED.update({f"A{i}": f"A{i}" for i in range(1, 22)})
+MD_USED.update({f"D{i}": f"D{i}" for i in range(0, 16)})
+
+def check_md(nets, pin2net):
+    problems = []
+    exp = {}
+    for line in open(PINMAP, encoding="utf-8"):
+        m = re.match(r"\|\s*([AB]\d+)\s*\|\s*([^|]+?)\s*\|", line)
+        if m and m.group(1) not in exp:
+            exp[m.group(1)] = m.group(2)
+    if len(exp) != 64:
+        problems.append(f"pinmap.md: esperava 64 pinos, achei {len(exp)}")
+    for pin, sig in sorted(exp.items()):
+        want = "GND" if pin == "B32" else MD_USED.get(sig)   # /CART (B32) ao GND
+        got = pin2net.get(("J1", pin))
+        if want is None:
+            if got not in (None,) and not str(got).startswith("unconnected"):
+                problems.append(f"J1 pino {pin} ({sig}): esperado sem ligação, achei {got}")
+        elif got != want:
+            problems.append(f"J1 pino {pin} ({sig}): esperado {want}, achei {got}")
+    for ref, vcc, gnd in [("U1", "32", "16"), ("U2", "32", "16"), ("U3", "32", "16"), ("U4", "32", "16"), ("U5", "16", "8")]:
+        if pin2net.get((ref, vcc)) != "+5V": problems.append(f"{ref} pino {vcc} (VCC): {pin2net.get((ref, vcc))}")
+        if pin2net.get((ref, gnd)) != "GND": problems.append(f"{ref} pino {gnd} (GND): {pin2net.get((ref, gnd))}")
+    for i in range(1, 6):
+        c = {n for n, nodes in nets.items() for r, p in nodes if r == f"C{i}"}
+        if c != {"+5V", "GND"}: problems.append(f"C{i}: redes {sorted(c)} (esperado +5V e GND)")
+    # endereco: A0..A18 do chip = A1..A19 do 68000; dados: byte baixo U1/U3, alto U2/U4
+    addr = {0: "12", 1: "11", 2: "10", 3: "9", 4: "8", 5: "7", 6: "6", 7: "5", 8: "27", 9: "26", 10: "23", 11: "25", 12: "4", 13: "28", 14: "29", 15: "3", 16: "2", 17: "30", 18: "1"}
+    dq = {0: "13", 1: "14", 2: "15", 3: "17", 4: "18", 5: "19", 6: "20", 7: "21"}
+    jmap = {f"A{i}": ("A", i) for i in range(1, 22)}
+    def jpin(sig):
+        for pin, s in exp.items():
+            if s == sig: return pin
+    allowed = {}
+    for k, p in addr.items():
+        allowed[f"A{k + 1}"] = {("J1", jpin(f"A{k + 1}"))} | {(u, p) for u in ("U1", "U2", "U3", "U4")}
+    for k, p in dq.items():
+        allowed[f"D{k}"] = {("J1", jpin(f"D{k}")), ("U1", p), ("U3", p)}
+        allowed[f"D{k + 8}"] = {("J1", jpin(f"D{k + 8}")), ("U2", p), ("U4", p)}
+    allowed.update({
+        "A20": {("J1", jpin("A20")), ("U5", "2")}, "A21": {("J1", jpin("A21")), ("U5", "3")},
+        "nCE0": {("J1", jpin("/CE_0")), ("U5", "1")},
+        "nCE_P0": {("U5", "4"), ("U1", "22"), ("U2", "22")}, "nCE_P1": {("U5", "5"), ("U3", "22"), ("U4", "22")},
+        "nCAS0": {("J1", jpin("/CAS0"))} | {(u, "24") for u in ("U1", "U2", "U3", "U4")},
+        "nLWR": {("J1", jpin("/LWR")), ("U1", "31"), ("U3", "31"), ("JP1", "3")},
+        "nUWR": {("J1", jpin("/UWR")), ("JP1", "1")},
+        "WE_HI": {("JP1", "2"), ("U2", "31"), ("U4", "31")},
+    })
+    for n, a in allowed.items():
+        got = set(nets.get(n, []))
+        if got != a:
+            problems.append(f"net {n}: esperado {sorted(a)}, achei {sorted(got)}")
+    return problems
 
 def read_pinmap():
     exp = {}
@@ -64,6 +121,14 @@ def main():
     for n, nodes in nets.items():
         for ref, pin in nodes:
             pin2net[(ref, pin)] = n
+    if BOARD == "md":
+        problems = check_md(nets, pin2net)
+        if problems:
+            print("DIVERGÊNCIAS:")
+            for p in problems: print(" -", p)
+            return 1
+        print("check_netlist (md): OK (64 pinos do conector, alimentação dos CIs, endereço/dados dos 4 flash, /CE /OE /WE, JP1)")
+        return 0
     exp = read_pinmap()
     if len(exp) != NPINS:
         problems.append(f"pinmap.md: esperava {NPINS} pinos, achei {len(exp)}")

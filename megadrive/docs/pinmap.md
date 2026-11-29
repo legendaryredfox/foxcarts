@@ -1,6 +1,6 @@
 # Pinagem do conector Mega Drive (64 pinos): cruzamento de fontes
 
-Rascunho de 2026-11-21, **aguarda aprovação do usuário (⏸, fase M1)**. Nenhuma divergência de pino físico entre as três fontes; as diferenças são só de **nome** (listadas abaixo).
+Rascunho de 2026-11-21, revisado em 2026-11-22 com uma **quarta fonte** (HwB, ver abaixo). **Aprovação do usuário: condicional (2026-11-22, "se estiver tudo certo continue"; ver D34).** Nenhuma divergência de pino físico entre as quatro fontes; as diferenças são só de **nome** (listadas abaixo).
 
 ## Fontes (todas locais, somente leitura)
 
@@ -98,3 +98,35 @@ Fonte pública adicional **PENDENTE**: o Sega Retro (página do pinout do cartuc
 - O pino físico não está em disputa. **Os significados** de `/ASEL`, `/CE_HI`, `/CAS0` e `/DTACK` ficam PENDENTES (spec, M3).
 - O MD-Flash-Cart-4MB não usa `/UWR`, `/CAS2`, `/TIME` nem `/ASEL`; o Open-ED usa `/TIME` (registrador em `$A130xx`) e `/LWR`.
 - Sem rede no Open-ED: `/HSYNC` (B14).
+
+## Quarta fonte (2026-11-22): Hardware Book (HwB)
+
+[Mega Drive Cartridge, hardwarebook.info](https://www.hardwarebook.info/Mega_Drive_Cartridge) (última edição da página: 2010-03-01; cita phm.lu e gamesx.com, **não lidos**). Conferido pino a pino contra a tabela acima: **os 64 pinos físicos concordam** (A1 a A32 e B1 a B32; A1 = GND, A2 = +5V, A31 = +5V, B1 = áudio esquerdo, B32 = `CART_IN`).
+
+Nomes que a HwB usa e que diferem das outras fontes (mesmo pino físico):
+
+| Pino | HwB | Descrição da HwB | Leitura |
+|---|---|---|---|
+| B1 / B3 | `laudio` / `raudio` | áudio (entrada do console) | = SL1 / SR1 |
+| B2 | `H_RESET` | `?` | = `/MRES` |
+| B12 | `VIDEO` | `?` | = `/YS` |
+| B15 | `HS_CLK` | `?` | = `EDCLK` |
+| B16 | `C_OE` | "Chip Output Enable" | = `/CAS0`, `/OE` (**agora 4 fontes: é o `/OE` da ROM**) |
+| B17 | `C_CE` | `?` | = `/CE0` |
+| B19 | `CLK` | "Clock" | = `VCLK` |
+| B21 | `?` | `?` | = `/CAS2` |
+| B26 | `LO_MEM` | `?` | **= `/ASEL` / `/CE_HI`: três nomes diferentes; `LO_MEM` (memória baixa) e `CE_HI` soam opostos. Significado continua PENDENTE** |
+| B27 | `RESET` | "Reset" | = `/VRES` |
+| B28 | `LDSW` | "even words of SRAM" | = `/LWR`. A descrição da HwB fala em "even words"; **não usar para decidir a polaridade do byte** |
+| B29 | `UDSW` | "odd words of SRAM" | = `/UWR` |
+| B30 | `S_RESET` | `?` | **Open-ED/oscr: `/M3`, `SMS_MODE`. Nome diferente, PENDENTE** |
+| B31 | `?` | "phantom address line" | = `/TIME` |
+| B32 | `CART_IN` | `?` | = `/CART` (GND no cartucho) |
+
+Só `C_OE` (B16) e a tabela de endereços e dados ganharam confirmação nova. **Nenhum significado de `/ASEL`, `/CE0`, `/CAS2`, `/TIME`, `/DTACK` foi definido** pela HwB.
+
+Fontes que não pude ler: Sega Retro (bloqueio anti-bot, antes), ConsoleMods (`consolemods.org/wiki/Genesis:Connector_Pinouts`, HTTP 403 em 2026-11-22). Uma busca resumiu a ConsoleMods com `B16 CAS0`, `B17 CE_0`, `B20 DTACK`, `B21 CAS2`, `B31 TIME`, `B32 CART`, o que coincide com o `oscr_minimal`; é resumo de busca, **não lido por nós**.
+
+## Efeito no MD-2 (sem save)
+
+O MD-2 só usa: A1 a A21, D0 a D15, `/CE0` (B17), `/CAS0` = `/OE` (B16), `/LWR` (B28), `/UWR` (B29), `/CART` (B32) e +5V/GND. Todos concordam em nome e pino nas fontes que os listam. Os pinos PENDENTES (`/ASEL`, `/TIME`, `/CAS2`, `/M3`, `/DTACK`) **não entram no MD-2**; entram só no MD-2 com save e no MD-8 (`$A130F1`, SSF2).
