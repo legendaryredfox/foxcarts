@@ -1,6 +1,6 @@
 # Pedido JLCPCB, foxcarts Famicom v1.1 (flash em PLCC-32, D33)
 
-Estado: **preparado em 2026-11-21, NÃO enviado.** **Vai no mesmo pedido da JLCPCB que o shield `oscr_minimal/boards/famicom_nes` v1.0** (D50); o shield tem pedido próprio no `oscr_minimal` (`boards/famicom_nes/fab/PEDIDO.md`) e não é editado daqui. Nada vai para a JLCPCB sem o usuário aprovar (fase 6 ⏸, CLAUDE.md seção 0).
+Estado: **preparado em 2026-11-21, NÃO enviado.** **Vai no mesmo pedido da JLCPCB que o shield `oscr_minimal/boards/famicom_nes` v1.0** (D50; 117,1 × 79,1 mm desde o D51); o shield tem pedido próprio no `oscr_minimal` (`boards/famicom_nes/fab/PEDIDO.md`) e não é editado daqui. Nada vai para a JLCPCB sem o usuário aprovar (fase 6 ⏸, CLAUDE.md seção 0).
 
 Arquivos: `gerbers-v1.1/` (gerbers + `foxcart.drl`) e `foxcart-v1.1-gerbers.zip` (o que se envia; sem `.gbrjob` nem o mapa de furos). Gerados com `kicad-cli` 10.0.8 a partir de `hardware-v1.0/foxcart.kicad_pcb`. Estado do projeto na geração: DRC 0 violações, 0 ligações abertas; ERC 0; `tools/check_netlist.py` OK.
 
