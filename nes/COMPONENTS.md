@@ -11,7 +11,7 @@ Gerado de `docs/bom.md` e `fab/bom-v1.1.csv` (2026-11-21). **Preço, fornecedor 
 | U3 | **74HCT273** | DIP-20 | 1 | 5 | Alternativa: 74HCT377 (conferir) |
 | U4 | **74HCT139** | DIP-16 | 1 | 5 | 74HC139 só conferindo os níveis |
 | U5, U6 | **74HCT32** | DIP-14 | 2 | 10 | 74HC32 só conferindo os níveis |
-| U7 **ou** U8 | CIC (ver abaixo) | DIP-16 ou DIP-8 | **1 dos dois** | 5 | Nunca os dois montados (D-N1) |
+| U8 | CIC: **ATtiny13A-PU** (decidido, D49) | DIP-8 | 1 | 5 | U7 (CIC original) **não montado** (D-N1, D49) |
 
 **CIC, escolher um por cartucho:**
 
@@ -30,8 +30,8 @@ Compre 74**HCT**, não 74HC. Leve 1 ou 2 unidades a mais de cada, principalmente
 | U2 | DIP-28 de 600 mil | 1 | 5 |
 | U3 | DIP-20 | 1 | 5 |
 | U4 | DIP-16 | 1 | 5 |
-| U7 | DIP-16 (só se usar o CIC original) | 0 ou 1 | 0 a 5 |
-| U8 | DIP-8 (só se usar o ATtiny13A) | 0 ou 1 | 0 a 5 |
+| U7 | DIP-16: **não comprar** (CIC original não usado, D49) | 0 | 0 |
+| U8 | DIP-8 (ATtiny13A) | 1 | 5 |
 | U5, U6 | DIP-14 | 2 | 10 |
 
 Para tirar o chip do soquete PLCC: **extrator de PLCC**. Altura dos soquetes contra a carcaça: **PENDENTE** (D-N3).

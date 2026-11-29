@@ -1,6 +1,6 @@
 # Pinagem do conector Famicom (60 pinos): FONTE DA VERDADE do cartucho
 
-Estado: **rascunho de 2026-11-18, aguardando aprovação do usuário (fase 1 ⏸)**. Nada medido em cartucho real.
+Estado: **aprovado pelo usuário em 2026-11-28 (D46; ⏸ da fase 1 fechado)**. Nada medido em cartucho real.
 
 Fontes cruzadas (coluna `fonte`; `n`=nesdev, `o`=`oscr_minimal/boards/famicom/docs/pinmap.md`, `f`=`vendor/famicart/kicad/famicart_rom.net`):
 

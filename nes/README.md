@@ -2,7 +2,7 @@
 
 Estado (2026-11-21): **layout roteado em rascunho** (DRC 0 violações, 0 ligações abertas, paridade com o esquemático OK, 100 × 78,1 mm). Gerbers e renders gerados, **nada enviado à fabricação**. Faltam: aprovação do pinmap/CIC, medidas de um cartucho NES real e revisão do usuário.
 
-- `docs/pinmap.md`: pinagem do conector de 72 pinos (fonte da verdade; 3 fontes concordam; aguarda aprovação do usuário).
+- `docs/pinmap.md`: pinagem do conector de 72 pinos (fonte da verdade; 3 fontes concordam; aprovado pelo usuário em 2026-11-28, D44).
 - `docs/cic.md`: ligações do CIC (original DIP-16 em soquete **ou** clone ATtiny13A em soquete, um por vez; D-N1).
 - `docs/contorno.md`: contorno proposto (D25), a confirmar num cartucho real.
 - `docs/esquema.md`: como o esquemático NES deriva do Famicom e o que é novo.

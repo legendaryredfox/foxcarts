@@ -1,6 +1,6 @@
 # Pinagem do conector NES (72 pinos): FONTE DA VERDADE do cartucho NES
 
-Estado: **rascunho de 2026-11-21, aguardando aprovação do usuário (fase 9, passo equivalente à fase 1 ⏸).** Nada medido em cartucho real.
+Estado: **aprovado pelo usuário em 2026-11-28 (D44; ⏸ equivalente à fase 1 fechado).** Nada medido em cartucho real.
 
 Fontes cruzadas (coluna `fonte`):
 

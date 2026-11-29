@@ -1,6 +1,6 @@
 # CIC no cartucho NES (decisão D-N1: soquete DIP-16 original **e** clone em ATtiny13)
 
-Estado: **rascunho de 2026-11-21, nada montado nem testado.** Fontes:
+Estado: **ligações aprovadas pelo usuário em 2026-11-28 (D44); nada montado nem testado.** Fontes:
 
 - **n**: nesdev, [CIC lockout chip](https://www.nesdev.org/wiki/CIC_lockout_chip) e [pinout](https://www.nesdev.org/wiki/CIC_lockout_chip_pinout). Extraído por um subagente (resumo, não literal): **conferir as páginas ao revisar**.
 - **c**: `emeargt/nes-cnrom` (CC BY-SA 4.0), netlist `NES-CN-ROM-256-05.net`: `U1` = "CIC 6113" (DIP-16) e `U3` = ATtiny13A-PU (DIP-8), **ligados em paralelo nas mesmas redes**, com um dos dois montado por vez (a build guide dele usa o clone AVR).

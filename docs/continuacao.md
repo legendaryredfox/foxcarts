@@ -41,6 +41,9 @@ Atualizado: 2026-11-18.
 - **Mega Drive M3 (2026-11-22, D35)**: `_lib/foxcarts.pretty/MD_Edge_64.kicad_mod` provisório (dedo 1,8 × 6,5 mm), gerado por `tools/gen_md_edge.py`. **Não fabricar** até medir um cartucho. Falta: símbolo `MD_Edge_64`, `tools/gen_md.py` (esquemático, M4), `check_netlist --board md`, e o ⏸ M2/M3.
 - **Mega Drive, `docs/referencia/megadrive-gravacao.md` (2026-11-22)**: rascunho feito. Os dois gravadores precisam de código novo para SST39SF040 no MD.
 
+- **NES v1.1 prioridade (2026-11-28, D44)**: pinmap e `cic.md` aprovados; placa conferida (DRC/ERC/netlist limpos, zip = PCB). Falta: passo do slot do Turbo Game, CIC, medidas do cartucho real, conferir na tela da JLCPCB se "Gold Fingers" + chanfro 30° aceita HASL (D45), gerbers em visualizador independente, preços da BOM.
+- **Famicom v1.1 volta a ser prioridade (2026-11-28, D46 a D48)**: pinmap e layout aprovados (⏸ fases 1 e 5); gerbers conferidos no `gerbonara`; preços pesquisados; componentes serão comprados no AliExpress (`famicom/COMPONENTS.md`). Falta: diâmetro do pino do soquete PLCC (D36), na tela da JLCPCB conferir o preço do chanfro (até +US$ 2,50) e a prévia, aprovação do envio (⏸ fase 6). Pedido conjunto com o shield `oscr_minimal/boards/famicom_nes` v1.0 (D50). NES: CIC = ATtiny13A (D49).
+
 ## Como retomar
 
 1. Ler `CLAUDE.md`, `docs/spec.md`, `docs/plan.md`, este arquivo.
